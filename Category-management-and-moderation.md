@@ -1,0 +1,60 @@
+# Category management and moderation
+
+Are you a category owner/moderator? If so, this page is your reference guide for managing your racing community. Remember, you can always get help in the racetime.gg Discord server.
+
+## Editing a category
+
+When editing the category, owners can change basic details about the category such as its name and short name, the box-art image displayed. From the edit page it is also possible to change the category goals, the sidebar information, and (TBC) add and remove moderators.
+
+Note that it is not possible to change the landing URL of an existing category.
+
+### Goals
+
+A category must always have at least one active goal. Category owners may adjust what goals are available at any time, however this will not affect completed races, or races that are currently ongoing.
+
+The list of goals can include anything, and each goal will have its own leaderboard. Always consider carefully how to organise the category's goals, as once a race has been recorded for a goal it won't be possible to move the result to another leaderboard.
+
+### Category info
+
+Category info will appear in the sidebar on the category home page, next to the list of races. Category owners may use this space as they see fit, within reason.
+
+When setting category info, some good things to include are:
+
+* Details on the available goals and their requirements
+* Category-specific rules (or exceptions)
+* Links to useful resources, such as your community Discord server
+
+Avoid including things that are not relevant or too volatile, such as:
+
+* Best times, current world record, or PBs
+* Self-promotion (e.g. links to Twitch channels)
+* Encyclopaedic or historical information (unless it's directly relevant to current races)
+
+The info section uses HTML, so make sure to use markup appropriately. If you're not sure what to do, you can ask in the racetime.gg Discord for help.
+
+The following HTML tags are allowed in category info:
+
+* `<a>` (hyperlinks)
+  * `href` and `title` attributes are allowed
+  * The `href` may not use the `javascript:` protocol
+* `<b>`/`<em>`/`<i>`/`<s>`/`<u>`/`<string>` (inline formatting)
+* `<h3>`/`<h4>`/`<h5>`/`<h6>` (headings)
+* `<p>` (paragraph blocks)
+
+Aside from `<a>`, none of the above tags may have any attributes.
+
+## Moderating a category
+
+Category moderators have a number of abilities to control races. The category owner is automatically a moderator, and can promote/demote other users to moderate the category as well.
+
+### Recording finished races
+
+Once a race finishes, if it meets the criteria for recording then any moderator may choose to either record the result, or unrecord the race. Controls to do this appear at the bottom of the entrants list on the race page.
+
+When a race result is recorded, the room is finalised and the results of the race will be immediately used to recalculate user rankings on the relevant category leaderboard.
+
+If a race is unrecorded (or not recordable in the first place), it will not be used in rankings. However, the race will still appear under "past races" on the category page.
+
+A race that has a custom goal set, or which has the "recordable" option unticked by one of the race monitors will not be available for moderators to record.
+
+Races that are cancelled before they finish, or in which all entrants forfeit will not be recorded.
