@@ -1,5 +1,3 @@
-# Public API endpoints
-
 * [All races](#all-races) `races/data`
 * [Category detail](#category-detail) `<category>/data`
 * [Race detail](#race-detail) `<category>/<race>/data`
