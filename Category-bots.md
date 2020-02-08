@@ -1,0 +1,233 @@
+## Introduction
+
+Category owners may create and manage bots that have the ability to interact with race rooms. You can set up bots to respond to and send chat messages, and set the race information. In combination with the [public API endpoints](Public-API-endpoints), bots are a powerful tool for enhancing races for your community.
+
+![](botexample.png)
+
+## Creating and managing bots
+
+Go to your category's main page and click **Manage**. From there, navigate to the **Manage bots** page, linked in the top navigation.
+
+This page will give you the ability to set up bot clients. Your category may have a maximum of three active clients at one time. Each client must have a unique name.
+
+Once you create a bot, its **client ID** and **client secret** will be displayed. Note down these values as you will need them to access protected actions.
+
+### Deactivating/Reactivating
+
+If you deactivate a bot, its client credentials along with any tokens you've generated will no longer be valid. That bot name will be retired, but any messages/interactions it previously made will remain.
+
+You can reactivate an inactive bot at any time, this will generate new client credentials for you to use with that bot name.
+
+## Getting started – Authorization flow
+
+With your client ID and secret, you can generate an **access token**. To do so, send a HTTP POST request to the token endpoint, for example:
+
+```
+HTTP POST /o/token
+Host: racetime.gg
+Content-Type: application/json
+
+{
+  "client_id": "<client ID>",
+  "client_secret": "<client secret>",
+  "grant_type": "client_credentials"
+}
+```
+
+For bots, `grant_type` is always `client_credentials`. Set client ID and secret to the values generated earlier. This will return a standard OAuth2 token response, for example:
+
+```json
+{
+  "access_token": "<access token>",
+  "expires_in": 36000,
+  "token_type": "Bearer",
+  "scope": "read chat_message race_action"
+}
+```
+
+* **`access_token`** should be stored locally by your application.
+* `expires_in` value indicates how long you can use this token for (in seconds), you will need to request a new one from `/o/token` after this period.
+* `token_type` will always be `Bearer`.
+* `scope` is irrelevant for bots and can be ignored.
+
+## Connecting to a race
+
+To connect to a race, you will first need to know its WebSocket URL. This can be retrieved in the [race detail](Public-API-endpoints#race-detail) public API endpoint (see `websocket_bot_url`). You will typically want to use the [category detail](Public-API-endpoints#category-detail) endpoint to find open race rooms.
+
+An exmaple URL might be `/ws/o/bot/clean-pacman-8175`. In which case, you'll need to connect to `wss://racetime.gg/ws/o/bot/clean-pacman-8175`.
+
+### Passing in the token
+
+You can pass the access token value in two ways:
+
+1. **Authorization header** – if your client has the ability to send HTTP headers when connecting via WebSocket, this is the preferred method. Add a HTTP request header like `Authorization: Bearer <token>`, replacing <token> with your generated access token.
+1. **Query string** – if you cannot pass in HTTP headers, supply the token as a query string parameter instead, e.g.  `wss://racetime.gg/ws/o/bot/clean-pacman-8175?token=<token>`.
+
+**Note:** if your token has expired, you will need to reconnect to the WebSocket in order to supply a new one.
+
+### Connection succeeded
+
+If you've done everything right, you'll be connected to the race room and should immediately receive a [race.data](#racedata) message giving you up-to-date info about the race. You can then continue to listen for more messages, and start sending your own actions as well.
+
+## Receiving messages
+
+Messages will be delivered as long as you keep the WebSocket open. There are several possible message types.
+
+### `chat.history`
+
+This is sent in response to a [gethistory](#gethistory) action (see below). It contains the 100 most recent chat messages, as an array of objects.
+
+Example message:
+```
+{
+  "type": "chat.history",
+  "messages": [
+     {"id":"xa2wrRW32bl48fJq", ...},
+     {"id":"g6Kem5bewJfG3ds2", ...},
+  ]
+}
+```
+
+Each message object is formed in the same way as [chat.message](#chatmessage) below.
+
+### `chat.message`
+
+This is sent in real-time whenever a new chat message is sent to the room. Chat messages may be from a user, a bot (including yourself!), or from the system.
+
+A system message typically indicates the race data has changed, and will be followed with a [race.data](#racedata) message shortly after.
+
+Example message:
+```
+{
+  "type": "chat.message",
+  "message": {
+    "id": "<string>",
+    "user": { <user info object> },
+    "bot": "<string>",
+    "posted_at": "<iso date string>"
+    "message": "<string>",
+    "highlight": <bool>,
+    "is_bot": <bool>,
+    "is_system": <bool>,
+    "delay": "<iso duration string>"
+  }
+}
+```
+
+#### Field breakdown
+
+* `id`: A unique identifier for this chat message.
+* `user`: [User data](Public-API-endpoints#user-data) blob for the user who posted this message, or null if the message is from the system or a bot.
+* `bot`: String name of the bot who posted this message, null if this is not a bot message.
+* `posted_at`: Date/time this message was posted (ISO 8601 date).
+* `message`: The actual message.
+* `highlight`: Boolean that indicates if this message should be highlighted. Certain important system messages (such as the race starting) will be highlighted.
+* `is_bot`: Boolean that indicates if this message came from a bot.
+* `is_system`: Boolean that indicates if this message came from the system.
+
+### `error`
+
+This is sent if there's an error resulting from one of your sent actions. The errors object will indicate what went wrong.
+
+Example message:
+```
+{
+  "type": "error",
+  "errors": [
+    "Permission denied, you may need to re-authorise this application.",
+    "..."
+  ]
+}
+```
+
+### `race.data`
+
+This is sent when you first connect to the room, when the race data changes, or when you explicitly request it with a [getrace](#getrace) action.
+
+Example message:
+```
+{
+  "type": "race.data",
+  "race": {
+    ...
+  }
+}
+```
+
+The `race` object contents are the same as the [race detail](Public-API-endpoints#race-detail) endpoint contents.
+
+## Sending messages
+
+You can perform various actions by sending a message back through the websocket. Messages always have the same form:
+
+```json
+{
+  "action": "<action>",
+  "data": {"foo": "bar"}
+}
+```
+
+Not all actions require you to provide data, in which case the `data` key can be omitted.
+
+### `getrace`
+
+Request the race information.
+
+Example:
+```json
+{
+  "action": "getrace"
+}
+```
+
+Expected result: [race.data](#racedata) message will be sent to you following this action.
+
+### `gethistory`
+
+Request recent chat history.
+
+Example:
+```json
+{
+  "action": "gethistory"
+}
+```
+
+Expected result: [chat.history](#chathistory) message will be sent to you following this action.
+
+### `message`
+
+Send a chat message, which will be visible to all users.
+
+Example:
+```json
+{
+  "action": "message",
+  "data": {
+    "message": "Your message goes here",
+    "guid": "<random string>"
+  }
+}
+```
+
+**Note:** The `guid` field should be set to a random string for each message action you do, in order to prevent duplicate messages. This means you can re-send the same message again if you're not sure it was delivered, since if two messages arrive with the same GUID the second one will be ignored.
+
+Expected result: Message is sent to the race room.
+
+### `setinfo`
+
+Update the race information field.
+
+Example:
+```json
+{
+  "action": "setinfo",
+  "data": {
+    "info": "New race information goes here"
+  }
+}
+```
+
+**Note:** If the race already has something in the info field, it's highly recommended that you append to that value, rather than overwrite it, otherwise entrants may lose important information.
+
+Expected result: Race info is updated.
