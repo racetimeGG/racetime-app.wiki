@@ -1,1 +1,14 @@
-Welcome to the racetime-app wiki!
+This is the [racetime.gg](https://racetime.gg) documentation wiki.
+
+Remember that you can always find us on [Discord](https://discord.gg/65cvHG3) if you're looking for help. Feel free to come in and ask any questions you have.
+
+## User information
+
+* [About-us](../About-us) – some useful information about our website.
+* [Category management and moderation](../Category-management-and-moderation) – helpful information for users who manage or moderate race categories.
+* [Roles and permissions](../Roles-and-permissions) – details about how owner, moderator and monitor permissions work and who does what.
+* [Rules](../Rules) – site rules for racing and general conduct.
+
+## Developer information
+
+* [Public API endpoints](../Public API endpoints) – details on what you can access via the various public endpoints on the site.
