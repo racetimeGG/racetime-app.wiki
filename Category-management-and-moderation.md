@@ -1,5 +1,3 @@
-# Category management and moderation
-
 Are you a category owner/moderator? If so, this page is your reference guide for managing your racing community. Remember, you can always get help in the racetime.gg Discord server.
 
 ## Editing a category
