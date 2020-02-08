@@ -11,4 +11,5 @@ Remember that you can always find us on [Discord](https://discord.gg/65cvHG3) if
 
 ## Developer information
 
+* [Category bots](Category-bots) - details on how you can set up chat bots.
 * [Public API endpoints](Public-API-endpoints) – details on what you can access via the various public endpoints on the site.
