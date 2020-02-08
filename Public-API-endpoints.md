@@ -1,0 +1,196 @@
+# Public API endpoints
+
+* [All races](#all-races) `races/data`
+* [Category detail](#category-detail) `<category>/data`
+* [Race detail](#race-detail) `<category>/<race>/data`
+
+## General information
+
+* Only HTTP GET requests are allowed.
+* Authorization for these endpoints is not required.
+* Response format is always JSON (`application/json`).
+
+### The `X-Exact-Date` header
+
+As this site is about racing, timing is important to get right. Along with the JSON response, all API endpoints will also have an `X-Exact-Date` HTTP response header, which will contain the current date/time in standard ISO format, precise to the last millisecond. You can use this to account for differences between the server's clock and your local one, plus latency to the server.
+
+Although datestamps are given with millisecond prevision, given the nature of the web and latency you should not assume the data given is actually accurate to that degree. As a rule, when displaying data times should be rounded to the nearest decisecond, at most.
+
+### URL fields
+
+URLs are always relative to the site root, which in the case of the production site is https://racetime.gg. So if you have a field that reads `data_url: /ootr/sensible-fox-1234`, the full page URI is `https://racetime.gg/ootr/sensible-fox-1234`.
+
+Some API data may contain absolute URIs, e.g. Twitch channels.
+
+### User data
+
+User objects form part of various API responses and typically always follow the same format. Here is an example of a user object you might find:
+
+```json
+{
+    "id": "fR42gLweew3pQlm4",
+    "full_name": "Mario#5527",
+    "name": "Mario",
+    "discriminator": "5527",
+    "flair": "monitor supporter",
+    "twitch_name": "ItsaMeMario",
+    "twitch_channel": "https://www.twitch.tv/itsamemario"
+}
+```
+
+#### Field breakdown
+
+* `id`: A unique identifier for this user. Will remain the same even if the user changes their display name. IDs are always strings.
+  * A typical user ID is a string of 16 alphanumeric characters.
+* `full_name`: A unique user display name, including their original display name and their scrim. Note that some users may not have a scrim, in which case `full_name` will be the same as `name`.
+* `name`: Just the user's display name. If you don't need an unambigiously unique name for the user, you can use this field. Otherwise you should use `full_name`.
+* `discriminator`: The discriminator (or scrim) is used to disambiguate identical display names. It is typically set to a random 4-digit string. Note that the scrim _may_ start with 0 (e.g. "Bowser#0340"), so you should not treat this field as an integer. May be set to `null` if the user has no discriminator.
+* `flair`: The user's current flair, as a set of space-separated strings. This is used to indicate how the user should be styled. It should **not** be used to determine logical information, e.g. if a user is a moderator.
+  * Note that flairs are *context-sensitive*. If you're getting category data for example, you'll never see a "monitor" flair since this only applies in the context of race rooms.
+* `twitch_name`: The user's connected Twitch account name, capitalised according to how they've set it on Twitch. Will be `null` if the user has no connected Twitch account.
+* `twitch_channel`: The absolute URI for the user's connected Twitch account channel page. Will be `null` if the user has no connected Twitch account.
+
+### Acceptable use
+
+API data is cached to avoid causing strain on the server, and allow relatively frequent polling. For races running in real-time, it's important to be able to get up-to-date information, and so the cache will automatically invalidate whenever a race or entrant is updated.
+
+Note that CloudFlare currently protects racetime.gg, so if you send too many requests you may have to clear a reCAPTCHA challenge from them. IP whitelisting is only available to trusted individuals.
+
+## All races
+
+**URL: `https://racetime.gg/races/data`**
+
+Returns a list of all open and ongoing races.
+
+#### Field breakdown
+
+* `name`: The race's unique name, based on the category and a randomly assigned slug.
+* `category`: An object giving brief information about the category. Contains:
+  * `name`: The name of the category, e.g. "Super Mario 64".
+  * `short_name`: An abbreviated name, e.g. "OoTR".
+  * `slug`: Unique category slug (part of the URL).
+  * `url`: URL for the main category page.
+  * `data_url`: URL for the [category data](#Category-detail) endpoint, which you can use to obtain more detailed category information.
+* `status`: An object giving brief information about the race's status. Contains three keys:
+  * `value`: A machine-parsable status text. Possible values are: 
+    * `open`
+    * `invitational`
+    * `pending`
+    * `in_progress`
+    * `finished`
+    * `cancelled`
+  * `verbose_value`: A user-parsable status text, e.g. "In progress".
+  * `help_text`: Describes the status, e.g. "Race is in progress".
+* `url`: URL for the main race page.
+* `data_url`: URL for the [race data](#Race-detail) endpoint, which you can use to obtain more detailed race information.
+* `goal`: An object describing the race goal. Contains:
+  * `name`: A string value indicating the current goal.
+  * `custom`: A boolean indicating if the goal name was custom, or one of the pre-set category goals.
+* `entrants_count`: Total number of entrants in this race (including DQ/forfeits).
+* `entrants_count_inactive`: Total number of entrants that have been DQed or forfieted.
+* `opened_at`: Date/time when the race was first created (ISO 8601 date).
+* `started_at`: Date/time when the race started, or null if it hasn't started yet (ISO 8601 date).
+* `time_limit`: The maximum amount of time the race may be in progress for once it starts (ISO 8601 duration).
+
+## Category detail
+
+**URL: `https://racetime.gg/<category>/data`**
+
+Replace <category> with the category slug, e.g. `ootr`.
+
+This endpoint includes all the basic information about the category shown on the webpage, except for past races. Current races are given in a summarised format, full race information must be retrieved individually.
+
+#### Field breakdown
+
+* `name`: The name of the category, e.g. "Super Mario 64".
+* `short_name`: An abbreviated name, e.g. "OoTR".
+* `slug`: The unique slug that identifies this category.
+* `url`: URL for the category's main page.
+* `data_url`: URL for the category data endpoint, i.e. this endpoint.
+* `image`: URL for the uploaded image to represent this category, or null if no image is set.
+* `info`: Category information blurb, as HTML. This is what appears in the sidebar on the main category page.
+* `streaming_required`: Boolean indicating if streaming is required in this category. Moderators may override this on a per-race basis.
+* `owner`: [User data](#user-data) blob for the user who has ownership rights on the category.
+* `moderators`: Array of [user data](#user-data) blobs for users who can moderate the category.
+* `current_races`: Array of races that are currently open or in progress, in summary form. Each race's information is the same as what's given in the [all races](#all-races) endpoint, excluding the `category` field.
+
+## Race detail
+
+**URL: `https://racetime.gg/<category>/<race>/data`**
+
+Replace <category> with the category slug, e.g. For OoTR use `ootr`, and <race> with the race room identifier, e.g. `social-kirby-4429`. Typically you'll determine the race URL by first retrieving data from one of the other endpoints, which will point you directly to this URL.
+
+This endpoint covers everything you might want to know about a race. All the data shown on the race page, except for chat messages, is provided. A full breakdown of entrants is also here, which is sorted by race status and finish position, as appropriate.
+
+**Note:** For races in progress, the timer is not part of the API response, since the API is cached it would be impossible to update this in real-time. To work out the timer, you should use the value of `started_at` (and the `X-Exact-Date` header to account for clock sync inaccuracy - see above) and `ended_at` (if the race has concluded).
+
+#### Field breakdown
+
+* `name`: The race's unique name, based on the category and a randomly assigned slug.
+* `category`: An object giving brief information about the category. Contains:
+  * `name`: The name of the category, e.g. "Super Mario 64".
+  * `short_name`: An abbreviated name, e.g. "OoTR".
+  * `slug`: Unique category slug (part of the URL).
+  * `url`: URL for the main category page.
+  * `data_url`: URL for the [category data](#Category-detail) endpoint, which you can use to obtain more detailed category information.
+* `status`: An object giving brief information about the race's status. Contains three keys:
+  * `value`: A machine-parsable status text. Possible values are: 
+    * `open`
+    * `invitational`
+    * `pending`
+    * `in_progress`
+    * `finished`
+    * `cancelled`
+  * `verbose_value`: A user-parsable status text, e.g. "In progress".
+  * `help_text`: Describes the status, e.g. "Race is in progress".
+* `url`: URL for the main race page.
+* `data_url`: URL for the [race data](#Race-detail) endpoint, which you can use to obtain more detailed race information.
+* `goal`: An object describing the race goal. Contains:
+  * `name`: A string value indicating the current goal.
+  * `custom`: A boolean indicating if the goal name was custom, or one of the pre-set category goals.
+* `info`: String containing additional information for race entrants, as set by the monitors.
+* `entrants_count`: Total number of entrants in this race (including DQ/forfeits).
+* `entrants_count_inactive`: Total number of entrants that have been DQed or forfieted.
+* `entrants`: The entrants list, given as an array. Ordered by race status, then by finish position (if applicable). See below for a breakdown of entrant data blobs.
+* `opened_at`: Date/time when the race was first created (ISO 8601 date).
+* `start_delay`: The time allocated for the countdown, i.e. time lapse between the last entrant readying up and the race starting (ISO 8601 duration).
+* `started_at`: Date/time when the race started, or null if it hasn't started yet (ISO 8601 date).
+* `ended_at`: Date/time when the race ended, or null if it hasn't finished yet (ISO 8601 date).
+* `cancelled_at`: Date/time when the race was cancelled, or null if it hasn't been cancelled (ISO 8601 date).
+  * Note: a race may be cancelled at any point before it's finished. If it was cancelled before the race started, `started_at` and `ended_at` will not be set. If it was cancelled after the race started, `started_at` will be set and `ended_at` will be equal to `cancelled_at`.
+* `time_limit`: The maximum amount of time the race may be in progress for once it starts (ISO 8601 duration).
+* `opened_by`: [User data](#user-data) blob for the user who opened the race room. This user is always a race monitor.
+* `monitors`: Array of [user data](#user-data) blobs for race monitors (in addition to the room opener) in this race.
+* `recordable`: Boolean indicating a race can be recorded once it's finished. A moderator may still opt to not record the race.
+* `recorded`: Boolean indicating if the race has been recorded by a moderator.
+* `recorded_by`: [User data](#user-data) blob of the moderator who recorded this race.
+* `allow_comments`: Boolean indicating if users may add a glib remark after they finish racing.
+* `allow_midrace_chat`: Boolean indicating if users may chat while the race is in progress (does not affect monitors or moderators).
+* `allow_non_entrant_chat`: Boolean indicating if users who have not entered the race may chat while the race is in progress (does not affect moderators).
+* `chat_message_delay`: Length of time where chat messages will only appear for race monitors (ISO 8601 duration).
+
+#### Field breakdown (entrant)
+
+Each array item in the `entrants` list is broken down as follows:
+
+* `user`: [User data](#user-data) blob for this entrant.
+* `status`: An object describing the entrant's current status. Contains:
+  * `value`: A machine-parsable status text. Possible values are: 
+    * `requested` (requested to join)
+    * `invited` (invited to join)
+    * `declined` (declined invitation)
+    * `ready`
+    * `not_ready`
+    * `in_progress`
+    * `done`
+    * `dnf` (did not finish, i.e. forfeited)
+    * `dq` (disqualified)
+  * `verbose_value`: A user-parsable status text, e.g. "In progress".
+  * `help_text`: Describes the status, e.g. "Did not finish the race.".
+* `finish_time`: The user's final finish time, or null if they've not finished (ISO 8601 duration).
+* `finished_at`: The date/time when the user finished, or null if they've not finished (ISO 8601 date).
+* `place`: Integer indicating what position the user finished in.
+* `place_ordinal`: String ordinal version of `place`, e.g. "3rd".
+* `comment`: A string containing a pithy comeback supplied by the user post-race, or null if they have no comment.
+* `stream_live`: Boolean indicating if the user's stream is currently live. This is updated in real-time while a race is in progress, but once an entrant has finished, forfeited or been disqualified it will not be updated.
+* `stream_override`: Boolean indicating if a moderator overrode the streaming requirement for this race entrant, allowing them to ready up without their stream being online.
