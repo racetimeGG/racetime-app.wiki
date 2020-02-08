@@ -1,6 +1,12 @@
 Are you a category owner/moderator? If so, this page is your reference guide for managing your racing community. Remember, you can always get help in the racetime.gg Discord server.
 
-## Editing a category
+If you're a category owner, check out the section on [Category management](#category-management). If you're a moderator, you should take a look at [Moderating a category](#moderating-a-category).
+
+## Category management
+
+Categories may be managed by their current owner by clicking the relevant button on the category's main page.
+
+### Edit category
 
 When editing the category, owners can change basic details about the category such as its name and short name, the box-art image displayed. From the edit page it is also possible to change the category goals, the sidebar information, and (TBC) add and remove moderators.
 
