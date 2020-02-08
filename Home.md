@@ -11,4 +11,4 @@ Remember that you can always find us on [Discord](https://discord.gg/65cvHG3) if
 
 ## Developer information
 
-* [Public API endpoints](../Public API endpoints) – details on what you can access via the various public endpoints on the site.
+* [Public API endpoints](../Public-API-endpoints) – details on what you can access via the various public endpoints on the site.
