@@ -1,6 +1,6 @@
 ## Introduction
 
-Category owners may create and manage bots that have the ability to interact with race rooms. You can set up bots to respond to and send chat messages, and set the race information. In combination with the [public API endpoints](Public-API-endpoints), bots are a powerful tool for enhancing races for your community.
+Category owners may create and manage bots that have the ability to interact with race rooms. You can set up bots to send and receive chat messages, and set the race information. In combination with the [public API endpoints](Public-API-endpoints), bots are a powerful tool for enhancing races for your community.
 
 ![](botexample.png)
 
