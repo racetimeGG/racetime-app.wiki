@@ -1,5 +1,3 @@
-# Roles and permissions
-
 This page explains how various roles work on the site and what permissions are granted to users with each role.
 
 Superusers/Staff can typically perform any action.
