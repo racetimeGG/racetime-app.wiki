@@ -1,8 +1,12 @@
+These are the endpoints that are currently available on racetime.gg. Click on one to jump to a full description of the API.
+
 * [All races](#all-races) `races/data`
 * [Category detail](#category-detail) `<category>/data`
 * [Race detail](#race-detail) `<category>/<race>/data`
 
 ## General information
+
+The following information applies to all public API requests.
 
 * Only HTTP GET requests are allowed.
 * Authorization for these endpoints is not required.
@@ -143,6 +147,9 @@ This endpoint covers everything you might want to know about a race. All the dat
   * `help_text`: Describes the status, e.g. "Race is in progress".
 * `url`: URL for the main race page.
 * `data_url`: URL for the [race data](#Race-detail) endpoint, which you can use to obtain more detailed race information.
+* `websocket_url`: URL of the race WebSocket, used by the frontend for chat messages and real-time updates.
+* `websocket_bot_url`: URL of the WebSocket for [category bots](Category-bots).
+* `websocket_oauth_url`: URL of the WebSocket for OAuth2-authenticated user connections. Used by third-party applications.
 * `goal`: An object describing the race goal. Contains:
   * `name`: A string value indicating the current goal.
   * `custom`: A boolean indicating if the goal name was custom, or one of the pre-set category goals.
