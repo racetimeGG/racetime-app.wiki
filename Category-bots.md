@@ -112,6 +112,7 @@ Example message:
     "bot": "<string>",
     "posted_at": "<iso date string>"
     "message": "<string>",
+    "message_plain": "<string>",
     "highlight": <bool>,
     "is_bot": <bool>,
     "is_system": <bool>,
@@ -127,6 +128,7 @@ Example message:
 * `bot`: String name of the bot who posted this message, null if this is not a bot message.
 * `posted_at`: Date/time this message was posted (ISO 8601 date).
 * `message`: The actual message.
+* `message_plain`: Same as `message`, but without the formatting tokens present in some system messages that are [parsed](https://github.com/deains/racetime-app/blob/2723d335b9ddd68f178931b100b360b673f11fe5/racetime/static/racetime/script/race.js#L90-L94) by the frontend.
 * `highlight`: Boolean that indicates if this message should be highlighted. Certain important system messages (such as the race starting) will be highlighted.
 * `is_bot`: Boolean that indicates if this message came from a bot.
 * `is_system`: Boolean that indicates if this message came from the system.
