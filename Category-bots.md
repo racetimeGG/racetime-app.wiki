@@ -18,6 +18,12 @@ If you deactivate a bot, its client credentials along with any tokens you've gen
 
 You can reactivate an inactive bot at any time, this will generate new client credentials for you to use with that bot name.
 
+## Writing bots
+
+In the sections following this one there is a full guide as to how the bot implementation works, which you can use as the manual for implementing your own bot. You can also make use of [racetime-bot](https://github.com/deains/racetime-bot), a Python package which does most of the hard work for you. For am example of this library in use, check out [ootr-randobot](https://github.com/deains/ootr-randobot). You can adapt this example to your own needs.
+
+If you'd rather code the bot yourself or you really don't like writing things in Python, read on!
+
 ## Getting started – Authorization flow
 
 With your client ID and secret, you can generate an **access token**. To do so, send a HTTP POST request to the token endpoint, for example:
