@@ -148,6 +148,17 @@ Example message:
 }
 ```
 
+### `pong`
+
+This is sent in response to a [ping](#ping) action (see below). It contains no data.
+
+Example message:
+```
+{
+  "type": "pong"
+}
+```
+
 ### `race.data`
 
 This is sent when you first connect to the room, when the race data changes, or when you explicitly request it with a [getrace](#getrace) action.
@@ -221,6 +232,19 @@ Example:
 **Note:** The `guid` field should be set to a random string for each message action you do, in order to prevent duplicate messages. This means you can re-send the same message again if you're not sure it was delivered, since if two messages arrive with the same GUID the second one will be ignored.
 
 Expected result: Message is sent to the race room.
+
+### `ping`
+
+Ping the WebSocket.
+
+Example:
+```json
+{
+  "action": "ping"
+}
+```
+
+Expected result: [pong](#pong) message will be sent to you following this action.
 
 ### `setinfo`
 
