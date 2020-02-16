@@ -2,8 +2,6 @@ This page explains how various roles work on the site and what permissions are g
 
 Superusers/Staff can typically perform any action.
 
-(TBC) = to be completed, some actions aren't implemented on the site yet.
-
 ## Category owner
 
 Each category has one assigned owner.
@@ -12,8 +10,8 @@ Category owners can:
 
 * Edit category information
   * This includes the name, box art, info sidebar, goals and leaderboads, and whether races in the category require entrants to stream
-* (TBC) Transfer ownership to another user
-* (TBC) Add or remove category moderators
+* Transfer ownership to another user
+* Add or remove category moderators
 * Perform any action that category moderators can perform
 
 ## Category moderator
