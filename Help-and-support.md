@@ -49,7 +49,8 @@ section. There you'll find a button labelled "Connect your Twitch.tv account".
 When you connect, you'll be taken to Twitch's authorization screen, which looks
 like this:
 
-![](twitchauth.png)*Twitch authorization page*
+![](twitchauth.png)
+*Twitch authorization page*
 
 Click "Authorize" to continue. This will return you to racetime.gg, and your
 Twitch account should now be connected. If this process fails, check that your
