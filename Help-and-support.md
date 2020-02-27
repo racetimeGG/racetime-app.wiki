@@ -50,6 +50,7 @@ When you connect, you'll be taken to Twitch's authorization screen, which looks
 like this:
 
 ![](twitchauth.png)
+
 *Twitch authorization page*
 
 Click "Authorize" to continue. This will return you to racetime.gg, and your
@@ -68,14 +69,18 @@ New categories are normally approved within 24 hours of your initial request.
 Once you've found which category you'd like to race, visit it and click the
 **+ Start new race** button. You'll find this just below the intro.
 
-![](categoryintro.png)*The start new race button appears on the category page, below the intro message.*
+![](categoryintro.png)
+
+*The start new race button appears on the category page, below the intro message.*
 
 Now, select one of the goals to race. You can also choose **Custom**, which
 will allow you to type in your own goal. Note that if you do this, the race
 will not be recorded, meaning the result will **not** count towards that
 category's leaderboards.
 
-![](startrace.png)*Select one of the goals to begin a race.*
+![](startrace.png)
+
+*Select one of the goals to begin a race.*
 
 You can ignore the additional options for now. Click "Submit" to open your race
 room. You'll then be taken to the newly-made race room page.
