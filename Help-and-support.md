@@ -11,11 +11,11 @@ You'll need to register a name in order to enter races. To do so, click
 form to fill in with the following:
 
 * **Email**: your email address. Used to log in. You can read more about how
-  we use your data on the [About](About-us) page.
+  we use your data on the [About](https://racetime.gg/about) page.
 * **Name**: This is the name you'll appear as when using the site. You can
   choose any name you want so long as it doesn't include @ or # characters (and
-  doesn't break our [rules](Rules)). Your display name can be changed later if
-  you like.
+  doesn't break our [rules](https://racetime.gg/about/rules)). Your display name
+  can be changed later if you like.
 * **Password**: Used to log in. Try and pick a strong password that isn't used
   elsewhere. Some specific rules (such as minimum length) are listed on the
   form.
@@ -49,7 +49,7 @@ section. There you'll find a button labelled "Connect your Twitch.tv account".
 When you connect, you'll be taken to Twitch's authorization screen, which looks
 like this:
 
-![](twitchauth.png)
+![](https://raw.githubusercontent.com/wiki/deains/racetime-app/twitchauth.png)
 
 Click "Authorize" to continue. This will return you to racetime.gg, and your
 Twitch account should now be connected. If this process fails, check that your
@@ -67,14 +67,14 @@ New categories are normally approved within 24 hours of your initial request.
 Once you've found which category you'd like to race, visit it and click the
 **+ Start new race** button. You'll find this just below the intro.
 
-![](categoryintro.png)
+![](https://raw.githubusercontent.com/wiki/deains/racetime-app/categoryintro.png)
 
 Now, select one of the goals to race. You can also choose **Custom**, which
 will allow you to type in your own goal. Note that if you do this, the race
 will not be recorded, meaning the result will **not** count towards that
 category's leaderboards.
 
-![](startrace.png)
+![](https://raw.githubusercontent.com/wiki/deains/racetime-app/startrace.png)
 
 You can ignore the additional options for now. Click "Submit" to open your race
 room. You'll then be taken to the newly-made race room page.
@@ -84,7 +84,7 @@ room. You'll then be taken to the newly-made race room page.
 The race page is composed of several different segments. These are numbered in
 the image and explained below.
 
-![](racepage.png)
+![](https://raw.githubusercontent.com/wiki/deains/racetime-app/racepage.png)
 
 **1. Race information.** This section tells you the category, goal and other
 important information related to the current race.
