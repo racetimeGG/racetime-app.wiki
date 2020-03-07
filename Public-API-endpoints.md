@@ -35,6 +35,7 @@ User objects form part of various API responses and typically always follow the 
     "name": "Mario",
     "discriminator": "5527",
     "avatar": "/media/mario.png",
+    "pronouns": "he/him",
     "flair": "monitor supporter",
     "twitch_name": "ItsaMeMario",
     "twitch_channel": "https://www.twitch.tv/itsamemario"
@@ -49,6 +50,7 @@ User objects form part of various API responses and typically always follow the 
 * `name`: Just the user's display name. If you don't need an unambigiously unique name for the user, you can use this field. Otherwise you should use `full_name`.
 * `discriminator`: The discriminator (or scrim) is used to disambiguate identical display names. It is typically set to a random 4-digit string. Note that the scrim _may_ start with 0 (e.g. "Bowser#0340"), so you should not treat this field as an integer. May be set to `null` if the user has no discriminator.
 * `avatar`: URL for the user's avatar picture, or null if the user has no avatar.
+* `pronouns`: string indicating the user's preferred pronouns, or null if user has not set any pronouns.
 * `flair`: The user's current flair, as a set of space-separated strings. This is used to indicate how the user should be styled. It should **not** be used to determine logical information, e.g. if a user is a moderator.
   * Note that flairs are *context-sensitive*. If you're getting category data for example, you'll never see a "monitor" flair since this only applies in the context of race rooms.
 * `twitch_name`: The user's connected Twitch account name, capitalised according to how they've set it on Twitch. Will be `null` if the user has no connected Twitch account.
@@ -158,7 +160,7 @@ This endpoint covers everything you might want to know about a race. All the dat
 * `info`: String containing additional information for race entrants, as set by the monitors.
 * `entrants_count`: Total number of entrants in this race (including DQ/forfeits).
 * `entrants_count_inactive`: Total number of entrants that have been DQed or forfieted.
-* `entrants`: The entrants list, given as an array. Ordered by race status, then by finish position (if applicable). See below for a breakdown of entrant data blobs.
+* `entrants`: The entrants list, given as an array. Ordered by race status, then by finish position (if applicable), then by score (if available), and finally by name. See below for a breakdown of entrant data blobs.
 * `opened_at`: Date/time when the race was first created (ISO 8601 date).
 * `start_delay`: The time allocated for the countdown, i.e. time lapse between the last entrant readying up and the race starting (ISO 8601 duration).
 * `started_at`: Date/time when the race started, or null if it hasn't started yet (ISO 8601 date).
@@ -198,6 +200,8 @@ Each array item in the `entrants` list is broken down as follows:
 * `finished_at`: The date/time when the user finished, or null if they've not finished (ISO 8601 date).
 * `place`: Integer indicating what position the user finished in.
 * `place_ordinal`: String ordinal version of `place`, e.g. "3rd".
+* `score`: Integer amount of points earned by this entrant on the relevant leaderboard. Note that this is **not** the entrant's current score (unless the race is in progress), it is the score they had when they *entered* the race, not after.
+* `score_change` Integer amount of points gained/lost as a result of this race, or null (not zero!) if race is not recorded.
 * `comment`: A string containing a pithy comeback supplied by the user post-race, or null if they have no comment.
 * `stream_live`: Boolean indicating if the user's stream is currently live. This is updated in real-time while a race is in progress, but once an entrant has finished, forfeited or been disqualified it will not be updated.
 * `stream_override`: Boolean indicating if a moderator overrode the streaming requirement for this race entrant, allowing them to ready up without their stream being online.
