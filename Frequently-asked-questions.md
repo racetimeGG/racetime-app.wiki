@@ -28,7 +28,7 @@ If you just want to get stuck in with a race straight away without waiting for y
 
 If you race a game under miscellaneous and that game later gets added via category request, we'll move the completed races over to the newly-made category for you.
 
-### I'm a moderator/organiser for <game>. How can I get started?
+### I'm a moderator/organiser for [game]. How can I get started?
 
 If your game isn't already listed, add a [request](https://racetime.gg/request_category) and once approved you'll be given ownership status, allowing you access to the game's moderation tools.
 
