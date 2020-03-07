@@ -43,8 +43,10 @@ To connect racetime.gg to your Twitch account, go to the Settings page. You'll
 find a button leading to this page at the top right of the page when you're
 logged in.
 
-On your account settings page, scroll down to the **Connect to Twitch**
-section. There you'll find a button labelled "Connect your Twitch.tv account".
+On your account settings page, navigate to the **Twitch & connections**
+page. There you'll find a button labelled "Connect your Twitch.tv account".
+
+![](https://raw.githubusercontent.com/wiki/deains/racetime-app/twitchsettings.png)
 
 When you connect, you'll be taken to Twitch's authorization screen, which looks
 like this:
