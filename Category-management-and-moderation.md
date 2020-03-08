@@ -71,7 +71,7 @@ Moderators can monitor any race in their category. This includes editing races b
 
 ### Entrant disqualification
 
-Moderators may disqualify any race entrant who breaks the site [rules](Rules), fails to complete the race goal or otherwise is ineligble to complete the race. Moderators can also un-disqualify an entrant if there is a mistake. DQ/un-DQ is available from when the race timer starts. You can no longer DQ/un-DQ entrants after a race is recorded, or one hour after an unrecorded race finishes, or when a race gets cancelled - whichever situation is reached first.
+Moderators may disqualify any race entrant who breaks the site [rules](Rules), fails to complete the race goal or otherwise is ineligble to complete the race. Moderators can also un-disqualify an entrant if there is a mistake. DQ/un-DQ is available from when the race timer starts. You will not be able to DQ/un-DQ entrants after a race is recorded, or one hour after an unrecorded race finishes, or when a race gets cancelled - whichever situation is reached first.
 
 ### Recording finished races
 
