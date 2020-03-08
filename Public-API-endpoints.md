@@ -132,6 +132,7 @@ This endpoint covers everything you might want to know about a race. All the dat
 
 #### Field breakdown
 
+* `version`: Integer indicating the data's version. This is incremented whenever a race changes.
 * `name`: The race's unique name, based on the category and a randomly assigned slug.
 * `category`: An object giving brief information about the category. Contains:
   * `name`: The name of the category, e.g. "Super Mario 64".
