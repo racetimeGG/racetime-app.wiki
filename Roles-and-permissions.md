@@ -37,6 +37,7 @@ Monitors do not need to be race entrants, however they will need to join the roo
 
 Race monitors can:
 
+* Change race between open and invitational states
 * Add or remove other race monitors (excluding the user who opened the room)
 * Accept and reject user requests to join the race (for invitational races)
 * Invite a user to join the race
@@ -47,3 +48,4 @@ Race monitors can:
 * Cancel the race
 * Send chat messages at any time while the race is ongoing
   * This overrides other chat restrictions (e.g. disallowing mid-race chat)
+* Create a rematch race based on a completed race
