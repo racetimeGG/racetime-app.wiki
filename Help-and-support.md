@@ -78,7 +78,7 @@ category's leaderboards.
 
 ![](https://raw.githubusercontent.com/wiki/deains/racetime-app/startrace.png)
 
-You can ignore the additional options for now. Click "Submit" to open your race
+You can ignore the additional options for now. Click "Start race" to open your race
 room. You'll then be taken to the newly-made race room page.
 
 ### The race screen
@@ -169,6 +169,12 @@ also type in the following direct commands when in a race.
   `.comment That went great!`).
 * **.goal**: Print out the current goal and race info to the chat log.
 * **.log**: Print out a link to download the full chat log as a text dump.
+* **.random**: Print out a random string. This command takes a number of different formats:
+  * **.random bingo** - random 6-digit number (e.g. 150243)
+  * **.random sm64** - random 5-digit number (e.g. 53256)
+  * **.random file** - random 2-character string (e.g. "j9")
+  * **.random <pattern>** - any user-generated pattern. Use asterisk * for letters, hash # for numbers, and ? for either. For example, **.random ???-###** could generate "eJ4-654".
+  * Note: if you'd like a preset added, feel free to suggest it!
 
 #### Bot commands
 
