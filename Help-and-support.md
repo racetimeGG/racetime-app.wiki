@@ -172,8 +172,8 @@ also type in the following direct commands when in a race.
 * **.random**: Print out a random string. This command takes a number of different formats:
   * **.random bingo** - random 6-digit number (e.g. 150243)
   * **.random sm64** - random 5-digit number (e.g. 53256)
-  * **.random file** - random 2-character string (e.g. "j9")
-  * **.random <pattern>** - any user-generated pattern. Use asterisk * for letters, hash # for numbers, and ? for either. For example, **.random ???-###** could generate "eJ4-654".
+  * **.random file** - random 2-character string (e.g. j9)
+  * **.random <pattern>** - any user-generated pattern. Use asterisk * for letters, hash # for numbers, and ? for either. For example, **.random ???-###** could generate eJ4-654.
   * Note: if you'd like a preset added, feel free to suggest it!
 
 #### Bot commands
