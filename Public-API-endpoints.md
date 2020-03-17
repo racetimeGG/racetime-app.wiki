@@ -38,7 +38,8 @@ User objects form part of various API responses and typically always follow the 
     "pronouns": "he/him",
     "flair": "monitor supporter",
     "twitch_name": "ItsaMeMario",
-    "twitch_channel": "https://www.twitch.tv/itsamemario"
+    "twitch_channel": "https://www.twitch.tv/itsamemario",
+    "can_moderate": false
 }
 ```
 
@@ -55,6 +56,7 @@ User objects form part of various API responses and typically always follow the 
   * Note that flairs are *context-sensitive*. If you're getting category data for example, you'll never see a "monitor" flair since this only applies in the context of race rooms.
 * `twitch_name`: The user's connected Twitch account name, capitalised according to how they've set it on Twitch. Will be `null` if the user has no connected Twitch account.
 * `twitch_channel`: The absolute URI for the user's connected Twitch account channel page. Will be `null` if the user has no connected Twitch account.
+* `can_moderate`: A boolean indicating if the user is a moderator. This is context-sensitive, as moderator status varies per category. If there is no category in context, this will always be `false` (even if user is staff).
 
 ### Acceptable use
 
