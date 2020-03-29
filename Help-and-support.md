@@ -63,7 +63,7 @@ Once you're logged in, starting a race is pretty simple. First you'll need to
 choose a category, which are listed on the home page. If you can't find the
 game you want, you can either make use of the
 [miscellaneous](https://racetime.gg/misc) category, or if you scroll to the
-very bottom of the home page, you'll see a link to **Request a new category**.
+very bottom of the home page, you'll see a link to **Request a new game/category**.
 New categories are normally approved within 24 hours of your initial request.
 
 Once you've found which category you'd like to race, visit it and click the
