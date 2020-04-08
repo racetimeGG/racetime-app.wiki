@@ -34,6 +34,7 @@ User objects form part of various API responses and typically always follow the 
     "full_name": "Mario#5527",
     "name": "Mario",
     "discriminator": "5527",
+    "url": "/user/fR42gLweew3pQlm4",
     "avatar": "/media/mario.png",
     "pronouns": "he/him",
     "flair": "monitor supporter",
@@ -50,6 +51,7 @@ User objects form part of various API responses and typically always follow the 
 * `full_name`: A unique user display name, including their original display name and their scrim. Note that some users may not have a scrim, in which case `full_name` will be the same as `name`.
 * `name`: Just the user's display name. If you don't need an unambigiously unique name for the user, you can use this field. Otherwise you should use `full_name`.
 * `discriminator`: The discriminator (or scrim) is used to disambiguate identical display names. It is typically set to a random 4-digit string. Note that the scrim _may_ start with 0 (e.g. "Bowser#0340"), so you should not treat this field as an integer. May be set to `null` if the user has no discriminator.
+* `url`: URL for the user's profile page.
 * `avatar`: URL for the user's avatar picture, or null if the user has no avatar.
 * `pronouns`: string indicating the user's preferred pronouns, or null if user has not set any pronouns.
 * `flair`: The user's current flair, as a set of space-separated strings. This is used to indicate how the user should be styled. It should **not** be used to determine logical information, e.g. if a user is a moderator.
