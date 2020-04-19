@@ -15,3 +15,4 @@ Remember that you can always find us on [Discord](https://discord.gg/65cvHG3) if
 
 * [Category bots](Category-bots) - details on how you can set up chat bots.
 * [Public API endpoints](Public-API-endpoints) – details on what you can access via the various public endpoints on the site.
+* [OAuth2 applications](OAuth2-applications) - details on how to build a third-party app using OAuth2 client auth.
