@@ -2,7 +2,7 @@
 
 ### Ensure you are using the latest version
 
-You will need to update LiveSplit to version X.X.X in order to use it with this site. If the auto-updater does not run when you open the application, visit [livesplit.org](https://livesplit.org/) to download the latest version.
+You will need to update LiveSplit to version 1.8.8 in order to use it with this site. If the auto-updater does not run when you open the application, visit [livesplit.org](https://livesplit.org/) to download the latest version.
 
 ### Finding a race
 
