@@ -18,7 +18,7 @@ racetime.gg prides itself on providing the most versatile and straightforward pl
 
 ### Can I use LiveSplit?
 
-A LiveSplit integration is in development and is currently in the beta phase. Once we've ironed out the bugs and it is ready to be used (soon™), expect to see an announcement posted up.
+LiveSplit has an integrated plugin for joining racetime.gg races and syncing your splits timer with the race room. You can find more details on the [LiveSplit integration](https://racetime.gg/about/livesplit) guide page.
 
 ### My game isn't listed, what should I do?
 
