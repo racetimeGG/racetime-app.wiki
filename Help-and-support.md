@@ -147,6 +147,12 @@ The race ends once every entrant has either finished or forfeited. At this
 point the timer will stop, and entrants will not be able to use any more
 actions (except for "Add comment").
 
+### Using LiveSplit
+
+If you are a LiveSplit user, there is a built-in plugin available to sync up
+your timer with races you join. Read more about it on the
+[LiveSplit integration](https://racetime.gg/about/livesplit) help page.
+
 ### Chat commands
 
 As well as using the buttons in the actions segment of the race page, you can
