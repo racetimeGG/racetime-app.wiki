@@ -26,7 +26,7 @@ Clicking "Authorize" will allow LiveSplit access to your racetime.gg account, al
 
 From the LiveSplit window you can enter (and exit) the race, ready up, interact with chat (including chat commands) and so on.
 
-Your LiveSplit timer will automatically synchronise with the race timer when the room is open. When the race starts, LiveSplit will **automatically** start from the countdown. Your splits timer is synchronised with the racetime.gg server to ensure minimal lag between participants.
+Your LiveSplit timer will automatically synchronise with the race timer when the room is open. When the race starts, LiveSplit will **automatically** start from the countdown. So once you've readied up, keep an eye on your LiveSplit timer for the start of the race! Your splits timer is synchronised with the racetime.gg server to ensure minimal lag between participants.
 
 When you stop the timer by splitting at the end, your finish time and placement will appear in the race room. If you reset your LiveSplit timer, you will forfeit from the race you are entered in. Be careful with your global hotkeys to avoid mistakes!
 
