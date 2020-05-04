@@ -31,13 +31,9 @@ With your client ID and secret, you can generate an **access token**. To do so, 
 ```
 HTTP POST /o/token
 Host: racetime.gg
-Content-Type: application/json
+Content-Type: application/x-www-form-urlencoded
 
-{
-  "client_id": "<client ID>",
-  "client_secret": "<client secret>",
-  "grant_type": "client_credentials"
-}
+client_id=<client ID>&client_secret=<client secret>&grant_type=client_credentials
 ```
 
 For bots, `grant_type` is always `client_credentials`. Set client ID and secret to the values generated earlier. This will return a standard OAuth2 token response, for example:
