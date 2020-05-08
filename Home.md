@@ -1,6 +1,6 @@
 This is the [racetime.gg](https://racetime.gg) documentation wiki.
 
-Remember that you can always find us on [Discord](https://discord.gg/65cvHG3) if you're looking for help. Feel free to come in and ask any questions you have.
+Remember that you can always find us on [Discord](https://discord.racetime.gg) if you're looking for help. Feel free to come in and ask any questions you have.
 
 ## User information
 
