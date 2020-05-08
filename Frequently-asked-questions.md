@@ -18,7 +18,7 @@ racetime.gg prides itself on providing the most versatile and straightforward pl
 
 ### Can I use LiveSplit?
 
-LiveSplit has an integrated plugin for joining racetime.gg races and syncing your splits timer with the race room. You can find more details on the [LiveSplit integration](https://racetime.gg/about/livesplit) guide page.
+LiveSplit has an integrated plugin for joining racetime.gg races and syncing your splits timer with the race room. You can find more details on our [LiveSplit integration](https://racetime.gg/about/livesplit) guide page.
 
 ### My game isn't listed, what should I do?
 
@@ -42,6 +42,6 @@ Our policy regarding user privacy and data is summarised on the [about](https://
 
 ### How can I report a problem/make suggestions?
 
-If you have a technical issue, you can either ask for help on our [Discord server](https://discord.gg/65cvHG3), or you can [report a bug](https://github.com/deains/racetime-app/issues/new) via GitHub. You can also suggest new features this way.
+If you have a technical issue, you can either ask for help on our [Discord server](https://discord.racetime.gg), or you can [report a bug](https://github.com/deains/racetime-app/issues/new) via GitHub. You can also suggest new features this way.
 
 If you have an query about a race result, moderation decision or similar, please either get in touch with the category's moderators, or with racetime.gg site staff via Discord.
