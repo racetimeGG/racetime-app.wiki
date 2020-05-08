@@ -2,7 +2,7 @@
 
 If you're looking to get started on racetime.gg, all you need to do is follow
 the instructions below. If at any point you get stuck or want to ask questions,
-join the [Discord server](https://discord.gg/65cvHG3) to ask anything you like.
+join the [Discord server](https://discord.racetime.gg) to ask anything you like.
 
 ### Creating an account
 
@@ -196,6 +196,6 @@ use the controls in the appropriate section of the race page for these actions.
 
 ### Further help
 
-Join us on [Discord](https://discord.gg/65cvHG3) if you wish to ask questions.
+Join us on [Discord](https://discord.racetime.gg) if you wish to ask questions.
 You can also browse the [wiki](https://github.com/deains/racetime-app/wiki),
 which has some articles on more specific topics like category moderation.
