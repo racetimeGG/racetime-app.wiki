@@ -7,6 +7,7 @@ Remember that you can always find us on [Discord](https://discord.racetime.gg) i
 * [Help and support](Help-and-support) – getting started and familiarising yourself with the site.
 * [About us](About-us) – some useful information about our website.
 * [FAQ](Frequently-asked-questions) – answers to some of our most frequently asked questions.
+* [Discord bot](Discord-bot) – learn how to add our race announcer bot to your Discord server.
 * [LiveSplit integration](LiveSplit-integration) – information on how to use racetime.gg with LiveSplit.
 * [Category management and moderation](Category-management-and-moderation) – helpful information for users who manage or moderate race categories.
 * [Roles and permissions](Roles-and-permissions) – details about how owner, moderator and monitor permissions work and who does what.
