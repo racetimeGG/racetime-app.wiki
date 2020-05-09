@@ -20,6 +20,10 @@ racetime.gg prides itself on providing the most versatile and straightforward pl
 
 LiveSplit has an integrated plugin for joining racetime.gg races and syncing your splits timer with the race room. You can find more details on our [LiveSplit integration](https://racetime.gg/about/livesplit) guide page.
 
+### Do you have a Discord bot?
+
+Yes we do! If you are a Discord server admin/owner, then you can add our race announcer bot to your community with just a few simple clicks. Please read the [wiki guide](https://github.com/deains/racetime-app/wiki/Discord-bot) for more details.
+
 ### My game isn't listed, what should I do?
 
 You can [request a new category](https://racetime.gg/request_category) to be added to the site, simply fill in the form (note: you'll need to create an account and log in first), and within 24 hours your new category should be approved and visible on the site. The person who requests the category will be granted ownership by default, but that person can transfer ownership to any other racetime.gg user via the category's "Manage" page.
