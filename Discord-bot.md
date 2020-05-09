@@ -22,7 +22,9 @@ The following commands allow server administrators to set up the bot's behaviour
 
 #### Add new announcer
 
-To add a new race announcer, you will need to know the slug of the category (or categories) you wish the bot to announce races for. To determine this, first find the category page on the site. Then simply take the last part of the URL to get the slug, so for example the [Ocarina of Time Randomizer](https://racetime.gg/ootr) category slug is **ootr**, the last part of the URL: https\://racetime.gg/**ootr**.
+To add a new race announcer, you will need to know the slug of the category (or categories) you wish the bot to announce races for.
+
+To determine this, first find the category page on the site. Then simply take the last part of the URL to get the slug, so for example the [Ocarina of Time Randomizer](https://racetime.gg/ootr) category slug is **ootr**, the last part of the URL: https\://racetime.gg/**ootr**.
 
 Once you know the slug, add an announcer using the `!rtadd` command:
 
