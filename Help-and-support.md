@@ -46,12 +46,12 @@ logged in.
 On your account settings page, navigate to the **Twitch & connections**
 page. There you'll find a button labelled "Connect your Twitch.tv account".
 
-![](https://raw.githubusercontent.com/wiki/deains/racetime-app/twitchsettings.png)
+![](https://raw.githubusercontent.com/wiki/racetimeGG/racetime-app/twitchsettings.png)
 
 When you connect, you'll be taken to Twitch's authorization screen, which looks
 like this:
 
-![](https://raw.githubusercontent.com/wiki/deains/racetime-app/twitchauth.png)
+![](https://raw.githubusercontent.com/wiki/racetimeGG/racetime-app/twitchauth.png)
 
 Click "Authorize" to continue. This will return you to racetime.gg, and your
 Twitch account should now be connected. If this process fails, check that your
@@ -69,14 +69,14 @@ New categories are normally approved within 24 hours of your initial request.
 Once you've found which category you'd like to race, visit it and click the
 **+ Start new race** button. You'll find this just below the intro.
 
-![](https://raw.githubusercontent.com/wiki/deains/racetime-app/categoryintro.png)
+![](https://raw.githubusercontent.com/wiki/racetimeGG/racetime-app/categoryintro.png)
 
 Now, select one of the goals to race. You can also choose **Custom**, which
 will allow you to type in your own goal. Note that if you do this, the race
 will not be recorded, meaning the result will **not** count towards that
 category's leaderboards.
 
-![](https://raw.githubusercontent.com/wiki/deains/racetime-app/startrace.png)
+![](https://raw.githubusercontent.com/wiki/racetimeGG/racetime-app/startrace.png)
 
 You can ignore the additional options for now. Click "Start race" to open your race
 room. You'll then be taken to the newly-made race room page.
@@ -86,7 +86,7 @@ room. You'll then be taken to the newly-made race room page.
 The race page is composed of several different segments. These are numbered in
 the image and explained below.
 
-![](https://raw.githubusercontent.com/wiki/deains/racetime-app/racepage.png)
+![](https://raw.githubusercontent.com/wiki/racetimeGG/racetime-app/racepage.png)
 
 **1. Race information.** This section tells you the category, goal and other
 important information related to the current race.
@@ -197,5 +197,5 @@ use the controls in the appropriate section of the race page for these actions.
 ### Further help
 
 Join us on [Discord](https://discord.racetime.gg) if you wish to ask questions.
-You can also browse the [wiki](https://github.com/deains/racetime-app/wiki),
+You can also browse the [wiki](https://github.com/racetimeGG/racetime-app/wiki),
 which has some articles on more specific topics like category moderation.

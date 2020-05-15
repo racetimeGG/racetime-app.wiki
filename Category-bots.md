@@ -20,7 +20,7 @@ You can reactivate an inactive bot at any time, this will generate new client cr
 
 ## Writing bots
 
-In the sections following this one there is a full guide as to how the bot implementation works, which you can use as the manual for implementing your own bot. You can also make use of [racetime-bot](https://github.com/deains/racetime-bot), a Python package which does most of the hard work for you. For am example of this library in use, check out [ootr-randobot](https://github.com/deains/ootr-randobot). You can adapt this example to your own needs.
+In the sections following this one there is a full guide as to how the bot implementation works, which you can use as the manual for implementing your own bot. You can also make use of [racetime-bot](https://github.com/racetimeGG/racetime-bot), a Python package which does most of the hard work for you. For am example of this library in use, check out [ootr-randobot](https://github.com/deains/ootr-randobot). You can adapt this example to your own needs.
 
 If you'd rather code the bot yourself or you really don't like writing things in Python, read on!
 
@@ -124,7 +124,7 @@ Example message:
 * `bot`: String name of the bot who posted this message, null if this is not a bot message.
 * `posted_at`: Date/time this message was posted (ISO 8601 date).
 * `message`: The actual message.
-* `message_plain`: Same as `message`, but without the formatting tokens present in some system messages that are [parsed](https://github.com/deains/racetime-app/blob/2723d335b9ddd68f178931b100b360b673f11fe5/racetime/static/racetime/script/race.js#L90-L94) by the frontend.
+* `message_plain`: Same as `message`, but without the formatting tokens present in some system messages that are [parsed](https://github.com/racetimeGG/racetime-app/blob/2723d335b9ddd68f178931b100b360b673f11fe5/racetime/static/racetime/script/race.js#L90-L94) by the frontend.
 * `highlight`: Boolean that indicates if this message should be highlighted. Certain important system messages (such as the race starting) will be highlighted.
 * `is_bot`: Boolean that indicates if this message came from a bot.
 * `is_system`: Boolean that indicates if this message came from the system.

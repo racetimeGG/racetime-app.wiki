@@ -1,4 +1,4 @@
-You can add our [Discord bot](https://github.com/deains/racetime-discord-bot) to your server to announce new races when they're opened up, and allow users to see a list of ongoing races at any time. This process is pretty simple, and the following guide will take you through it.
+You can add our [Discord bot](https://github.com/racetimeGG/racetime-discord-bot) to your server to announce new races when they're opened up, and allow users to see a list of ongoing races at any time. This process is pretty simple, and the following guide will take you through it.
 
 ### How it works
 

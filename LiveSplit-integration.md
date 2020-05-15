@@ -10,7 +10,7 @@ You will need to update LiveSplit to version 1.8.8 in order to use it with this 
 
 Open the context menu in LiveSplit by right-clicking the main window. Then open the "racetime.gg Races" submenu. There you will see a list of currently active race rooms.
 
-![](https://raw.githubusercontent.com/wiki/deains/racetime-app/livesplit-menu.png)
+![](https://raw.githubusercontent.com/wiki/racetimeGG/racetime-app/livesplit-menu.png)
 
 You can click on any race to open up the chat room for it. If you click "New Race…", you'll be taken to [racetime.gg](https://racetime.gg) where you can pick a category to start a new race for.
 
@@ -18,13 +18,13 @@ You can click on any race to open up the chat room for it. If you click "New Rac
 
 The first time you open a race room in LiveSplit, you'll be directed to the authorization page, where you'll see the following message from racetime.gg:
 
-![](https://raw.githubusercontent.com/wiki/deains/racetime-app/livesplit-oauth.png)
+![](https://raw.githubusercontent.com/wiki/racetimeGG/racetime-app/livesplit-oauth.png)
 
 Clicking "Authorize" will allow LiveSplit access to your racetime.gg account, allowing you to chat and enter races under your usual name. Once authorized, you won't need to go through this process again unless you switch computers or manually de-authorize LiveSplit in your account settings.
 
 ### Participating in races
 
-![](https://raw.githubusercontent.com/wiki/deains/racetime-app/livesplit-chat.png)
+![](https://raw.githubusercontent.com/wiki/racetimeGG/racetime-app/livesplit-chat.png)
 
 From the LiveSplit window you can enter (and exit) the race, ready up, interact with chat (including chat commands) and so on.
 

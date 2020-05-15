@@ -22,7 +22,7 @@ LiveSplit has an integrated plugin for joining racetime.gg races and syncing you
 
 ### Do you have a Discord bot?
 
-Yes we do! If you are a Discord server admin/owner, then you can add our race announcer bot to your community with just a few simple clicks. Please read the [wiki guide](https://github.com/deains/racetime-app/wiki/Discord-bot) for more details.
+Yes we do! If you are a Discord server admin/owner, then you can add our race announcer bot to your community with just a few simple clicks. Please read the [wiki guide](https://github.com/racetimeGG/racetime-app/wiki/Discord-bot) for more details.
 
 ### My game isn't listed, what should I do?
 
@@ -46,6 +46,6 @@ Our policy regarding user privacy and data is summarised on the [about](https://
 
 ### How can I report a problem/make suggestions?
 
-If you have a technical issue, you can either ask for help on our [Discord server](https://discord.racetime.gg), or you can [report a bug](https://github.com/deains/racetime-app/issues/new) via GitHub. You can also suggest new features this way.
+If you have a technical issue, you can either ask for help on our [Discord server](https://discord.racetime.gg), or you can [report a bug](https://github.com/racetimeGG/racetime-app/issues/new) via GitHub. You can also suggest new features this way.
 
 If you have an query about a race result, moderation decision or similar, please either get in touch with the category's moderators, or with racetime.gg site staff via Discord.
