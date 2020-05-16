@@ -24,3 +24,11 @@ We share some data with third parties in order to provide necessary services to 
 * Sentry.io
 
 Other third parties may be used from time to time. We will always make sure to follow best practices when sharing any data.
+
+### Ownership and funding
+
+This website is owned and operated by racetime.gg limited, a non-profit company registered in England & Wales (company no: 12605863).
+
+We are limited by guarantee, meaning the company has no shareholders. All funds donated to the site via Patreon or other sources will be paid to the company, to be used for the express benefit of the website, its community, and related benefactors.
+
+racetime.gg limited is committed to providing the best place to race online. We welcome input from the community to help shape the company's actions. Supporters can get involved to help make decisions, or simply keep informed of our cunning plans (weasel tails are optional).
