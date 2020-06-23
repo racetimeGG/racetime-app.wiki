@@ -138,7 +138,7 @@ Parameters:
 
 Returns a list of all completed (finished and cancelled) races in a category. This list is paginated, and sorted by each race's completion time (the `ended_at` field), most recent first. 10 races are returned per page.
 
-Each race has the same data as the [all races](#all-races) endpoint, unless you enable `show_entrants`. If enabled, the races will additionally list entrant data in the same format used by the [race detail](#field-breakdown-entrant) endpoint.
+By default each race has the same data as the [all races](#all-races) endpoint, excluding the `category` field. If you enable `show_entrants`, the races will additionally list entrant data in the same format used by the [race detail](#field-breakdown-entrant) endpoint.
 
 ## Category leaderboards
 
