@@ -2,7 +2,10 @@ These are the endpoints that are currently available on racetime.gg. Click on on
 
 * [All races](#all-races) `races/data`
 * [Category detail](#category-detail) `<category>/data`
+* [Past category races](#past-category-races) `<category>/races/data`
+* [Category leaderboards](#category-leaderboards) `<category>/leaderboards/data`
 * [Race detail](#race-detail) `<category>/<race>/data`
+* [Past user races](#past-user-races) `user/<user>/races/data`
 
 ## General information
 
@@ -96,6 +99,7 @@ Returns a list of all open and ongoing races.
 * `goal`: An object describing the race goal. Contains:
   * `name`: A string value indicating the current goal.
   * `custom`: A boolean indicating if the goal name was custom, or one of the pre-set category goals.
+* `info`: String containing additional information for race entrants, as set by the monitors.
 * `entrants_count`: Total number of entrants in this race (including DQ/forfeits).
 * `entrants_count_inactive`: Total number of entrants that have been DQed or forfieted.
 * `opened_at`: Date/time when the race was first created (ISO 8601 date).
@@ -123,6 +127,37 @@ This endpoint includes all the basic information about the category shown on the
 * `owner`: [User data](#user-data) blob for the user who has ownership rights on the category.
 * `moderators`: Array of [user data](#user-data) blobs for users who can moderate the category.
 * `current_races`: Array of races that are currently open or in progress, in summary form. Each race's information is the same as what's given in the [all races](#all-races) endpoint, excluding the `category` field.
+
+## Past category races
+
+**URL: `https://racetime.gg/<category>/races/data`**
+
+Parameters:
+* `show_entrants`: If set to `true`, `yes` or `1`, include entrant data for each race returned.
+* `page`: Set to a positive integer (starting from 1) to retrieve paginated data.
+
+Returns a list of all completed (finished and cancelled) races in a category. This list is paginated, and sorted by each race's completion time (the `ended_at` field), most recent first. 10 races are returned per page.
+
+Each race has the same data as the [all races](#all-races) endpoint, unless you enable `show_entrants`. If enabled, the races will additionally list entrant data in the same format used by the [race detail](#field-breakdown-entrant) endpoint.
+
+## Category leaderboards
+
+**URL: `https://racetime.gg/<category>/leaderboards/data`**
+
+Provides category leaderboard data.
+
+#### Field breakdown
+
+Each leaderboard in the `leaderboards` array has the following fields:
+
+* `goal`: String name of the goal, e.g. "Beat the game".
+* `num_ranked`: Total number of ranked participants for this leaderboard.
+* `rankings`: An ordered array of participants, starting from the highest ranked to the lowest. Contains:
+  * `user`: [User data](#user-data) blob.
+  * `place`: The user's ranking as an integer, counting from 1 onward.
+  * `place_ordinal`: Same as `place` except it's an ordinal string, i.e. "1st", "2nd", "3rd", and so on.
+  * `score`: The user's calculated score, always a positive integer. Users who have never played start with a score of 833.
+  * `times_raced`: The number of times the user has entered into recorded races for this goal (including DNF/DQ results).
 
 ## Race detail
 
@@ -210,3 +245,15 @@ Each array item in the `entrants` list is broken down as follows:
 * `comment`: A string containing a pithy comeback supplied by the user post-race, or null if they have no comment.
 * `stream_live`: Boolean indicating if the user's stream is currently live. This is updated in real-time while a race is in progress, but once an entrant has finished, forfeited or been disqualified it will not be updated.
 * `stream_override`: Boolean indicating if a moderator overrode the streaming requirement for this race entrant, allowing them to ready up without their stream being online.
+
+## Past user races
+
+**URL: `https://racetime.gg/user/<user>/races/data`**
+
+Parameters:
+* `show_entrants`: If set to `true`, `yes` or `1`, include entrant data for each race returned.
+* `page`: Set to a positive integer (starting from 1) to retrieve paginated data.
+
+Returns a list of all finished (but not cancelled) races that a user has entered. This list is paginated, and sorted by each race's completion time (the `ended_at` field), most recent first. 10 races are returned per page.
+
+This endpoint behaves similarly to the [past category races](#past-category-races) endpoint. Each race has the same data as the [all races](#all-races) endpoint, unless you enable `show_entrants`. If enabled, the races will additionally list entrant data in the same format used by the [race detail](#field-breakdown-entrant) endpoint.
