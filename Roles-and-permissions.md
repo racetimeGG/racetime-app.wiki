@@ -13,6 +13,7 @@ Category owners can:
 * Transfer ownership to another user
 * Add or remove category moderators
 * Authorize and de-authorize category bots
+* View the category audit log (logs any previous changes made to the category)
 * Perform any action that category moderators can perform
 
 ## Category moderator
@@ -48,4 +49,5 @@ Race monitors can:
 * Cancel the race
 * Send chat messages at any time while the race is ongoing
   * This overrides other chat restrictions (e.g. disallowing mid-race chat)
-* Create a rematch race based on a completed race
+* Use [group chat mentions](/Help-and-support#chat-mentions)
+* ~~Create a rematch race based on a completed race~~ (see [#49](https://github.com/racetimeGG/racetime-app/issues/49))
