@@ -153,6 +153,19 @@ If you are a LiveSplit user, there is a built-in plugin available to sync up
 your timer with races you join. Read more about it on the
 [LiveSplit integration](https://racetime.gg/about/livesplit) help page.
 
+### Chat mentions
+
+Chat messages that contain your name will be automatically highlighted, to bring them to your attention. You can also enable chat notifications for when this happens by clicking the bell icon near the chat message box.
+
+Race monitors have the additional power to use group mentions. The following groups are available:
+
+* **@everyone** or **@here**: Mention everyone in the room (including spectators).
+* **@entrant** or **@entrants**: Mention every race entrant.
+* **@ready**: Mention race entrants who have readied up.
+* **@unready**: Mention race entrants who have not readied up.
+
+If you are not a race monitor, using these will have no effect.
+
 ### Chat commands
 
 As well as using the buttons in the actions segment of the race page, you can
