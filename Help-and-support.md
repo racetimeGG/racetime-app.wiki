@@ -162,7 +162,7 @@ Race monitors have the additional power to use group mentions. The following gro
 * **@everyone** or **@here**: Mention everyone in the room (including spectators).
 * **@entrant** or **@entrants**: Mention every race entrant.
 * **@ready**: Mention race entrants who have readied up.
-* **@unready**: Mention race entrants who have not readied up.
+* **@notready** or **@unready**: Mention race entrants who have not readied up.
 
 If you are not a race monitor, using these will have no effect.
 
