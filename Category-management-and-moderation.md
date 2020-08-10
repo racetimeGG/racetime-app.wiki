@@ -8,7 +8,7 @@ Categories may be managed by their current owner by clicking the relevant button
 
 ### Edit category
 
-When editing the category, owners can change basic details about the category such as its name and short name, the box-art image displayed. From the manager, it is also possible to change the category goals, the sidebar information, add and remove moderators, transfer ownership and manage bots.
+When editing the category, owners can change basic details about the category such as its name and short name, the box-art image displayed. From the manager, it is also possible to change the category goals, the sidebar information, add and remove moderators, change ownership and manage bots.
 
 Note that it is not possible to change the landing URL of an existing category.
 
@@ -47,15 +47,21 @@ The following HTML tags are allowed in category info:
 
 Aside from `<a>`, none of the above tags may have any attributes.
 
+### Adding and removing owners
+
+Each category may have up to 5 active owners. Each owner has full administrative control over the category, including the ability to add/remove other owners, so take care who you trust with this authority.
+
+A category must always have at least one owner. Note that if you remove your own ownership of a category, you will not have any access to the management pages. Be careful when assigning or changing category ownership!
+
+If your category is in need of more than the default 5 owner limit, get in touch with the staff team.
+
+In the case of disputed ownership or if you wish to adopt a category that has no owner, contact site staff via Discord. However, it is generally a good idea to resolve any disputes within your own community first, to ensure consensus for everyone participating in your races.
+
 ### Adding and removing moderators
 
 You may have up to 10 active moderators for your category, and you may update the moderator list whenver you want from the relevant management page. Moderators have the ability to look after races in your category, but they cannot access the management system.
 
-### Transferring ownership
-
-If you no longer wish to be the owner for a category, you can transfer it to another user. Make sure you have the correct name of the person you wish to transfer to, as this action will **remove** your own access to manage the category, and cannot be undone unless the new owner transfers the category back to you.
-
-In the case of disputed ownership or if you wish to adopt a category that has no owner, contact the site admins via Discord. However, it is generally a good idea to resolve any disputes within your own community first, to ensure consensus for everyone participating in your races.
+If your category is in need of more than the default 10 moderator limit, get in touch with the staff team.
 
 ### Manage bots
 
