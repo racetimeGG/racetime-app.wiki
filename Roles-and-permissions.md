@@ -4,13 +4,13 @@ Superusers/Staff can typically perform any action.
 
 ## Category owner
 
-Each category has one assigned owner.
+Each category has at least one assigned owner.
 
 Category owners can:
 
 * Edit category information
   * This includes the name, box art, info sidebar, goals and leaderboads, and whether races in the category require entrants to stream
-* Transfer ownership to another user
+* Add or remove other category owners
 * Add or remove category moderators
 * Authorize and de-authorize category bots
 * View the category audit log (logs any previous changes made to the category)
