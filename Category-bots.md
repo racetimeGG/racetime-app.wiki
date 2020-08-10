@@ -259,3 +259,181 @@ Example:
 **Note:** If the race already has something in the info field, it's highly recommended that you append to that value, rather than overwrite it, otherwise entrants may lose important information.
 
 Expected result: Race info is updated.
+
+### `make_open`
+
+Change the race state from invitational to open.
+
+Example:
+```json
+{
+  "action": "make_open"
+}
+```
+
+Only works if race is in Invitational state. An error will be returned otherwise.
+
+Expected result: Race state changes to open.
+
+### `make_invitational`
+
+Change the race state from open to invitational.
+
+Example:
+```json
+{
+  "action": "make_invitational"
+}
+```
+
+Only works if race is in Open state. An error will be returned otherwise.
+
+Expected result: Race state changes to invitational.
+
+### `begin`
+
+Begin the race, otherwise known as a force start.
+
+Example:
+```json
+{
+  "action": "begin"
+}
+```
+
+This command only works if a race meets the following criteria:
+* Race is in Open or Invitational state
+* At least 2 entrants have joined and are ready
+
+Expected result: Entrants who have not readied up are removed. Race countdown begins.
+
+### `cancel`
+
+Cancel the race.
+
+Example:
+```json
+{
+  "action": "cancel"
+}
+```
+
+Expected result: Race is cancelled. If race had already begun, the timer stops and the result is considered anulled.
+
+### `invite`
+
+Invite a user to join the race.
+
+Example:
+```json
+{
+  "action": "invite",
+  "data": {
+    "user": "<hashid>"
+  }
+}
+```
+
+Supply a user's hash ID to invite them. This can be attained by reading incoming messages from users, or using the user search endpoint (TBC).
+
+Race must be Open or Invitational, and user must not be in the race room already. Additionally, if the user is banned from this category, inviting them will fail.
+
+Expected result: User is added as an invited race entrant.
+
+### `accept_request`
+
+Accept a request to join from a user.
+
+Example:
+```json
+{
+  "action": "accept_request",
+  "data": {
+    "user": "<hashid>"
+  }
+}
+```
+
+Supply a user's hash ID to accept their join request. The race data entrants list will include users who have requested to join.
+
+Race must be Open or Invitational, and user must have a pending join request.
+
+Expected result: Entrant state is changed to joined.
+
+### `force_unready`
+
+Unready an entrant who has previously marked themselves as ready.
+
+Example:
+```json
+{
+  "action": "force_unready",
+  "data": {
+    "user": "<hashid>"
+  }
+}
+```
+
+Supply a user's hash ID to unready them. This is provided in the race data entrants list.
+
+Race must be Open or Invitational, and user must be an entrant who has joined and is ready.
+
+Expected result: Entrant state is changed to not ready.
+
+### `remove_entrant`
+
+Remove an entrant from the race.
+
+Example:
+```json
+{
+  "action": "remove_entrant",
+  "data": {
+    "user": "<hashid>"
+  }
+}
+```
+
+Supply a user's hash ID to remove them. This is provided in the race data entrants list.
+
+Race must be Open or Invitational. Bots do not have the authority to remove or disqualify users once the race has begun.
+
+Expected result: Entrant is removed from the race.
+
+### `add_monitor`
+
+Add a user as a race monitor.
+
+Example:
+```json
+{
+  "action": "add_monitor",
+  "data": {
+    "user": "<hashid>"
+  }
+}
+```
+
+Supply a user's hash ID to add them as a race monitor.
+
+Expected result: User is given monitor permissions.
+
+### `remove_monitor`
+
+Remove a user as a race monitor.
+
+Example:
+```json
+{
+  "action": "remove_monitor",
+  "data": {
+    "user": "<hashid>"
+  }
+}
+```
+
+Supply a user's hash ID to remove them from the race's monitors.
+
+It is not possible to remove the race room opener as a race monitor.
+
+Expected result: User's monitor permissions are revoked.
