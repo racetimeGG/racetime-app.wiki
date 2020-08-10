@@ -124,7 +124,7 @@ This endpoint includes all the basic information about the category shown on the
 * `image`: URL for the uploaded image to represent this category, or null if no image is set.
 * `info`: Category information blurb, as HTML. This is what appears in the sidebar on the main category page.
 * `streaming_required`: Boolean indicating if streaming is required in this category. Moderators may override this on a per-race basis.
-* `owner`: [User data](#user-data) blob for the user who has ownership rights on the category.
+* `owners`: Array of [user data](#user-data) blobs for users who have ownership rights on the category.
 * `moderators`: Array of [user data](#user-data) blobs for users who can moderate the category.
 * `current_races`: Array of races that are currently open or in progress, in summary form. Each race's information is the same as what's given in the [all races](#all-races) endpoint, excluding the `category` field.
 
