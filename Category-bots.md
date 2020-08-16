@@ -129,6 +129,56 @@ Example message:
 * `is_bot`: Boolean that indicates if this message came from a bot.
 * `is_system`: Boolean that indicates if this message came from the system.
 
+### `chat.delete`
+
+Sent when a chat moderator deletes a single message from a user or a bot.
+
+Note that system messages cannot be deleted.
+
+Example message:
+```
+{
+    "type": "chat.delete",
+    "delete": {
+        "id": "<string>",
+        "user": { <user info object> },
+        "bot": "<string>",
+        "is_bot": <bool>,
+        "deleted_by": { <user info object> }
+    }
+}
+```
+
+#### Field breakdown
+
+* `id`: The unique identifier for the chat message that was deleted.
+* `user`: [User data](Public-API-endpoints#user-data) blob for the user who posted the message, or null if the message was from a bot.
+* `bot`: String name of the bot who posted the message, null if it was not a bot message.
+* `is_bot`: Boolean that indicates if this message came from a bot.
+* `deleted_by`: [User data](Public-API-endpoints#user-data) blob for the moderator who deleted the message.
+
+### `chat.purge`
+
+Sent when a chat moderator purges a user from chat. When purged, all of the user's prior messages in the race's chat room are deleted.
+
+Bot and system messages cannot be purged.
+
+Example message:
+```
+{
+    "type": "chat.purge",
+    "purge": {
+        "user": { <user info object> },
+        "purged_by": { <user info object> }
+    }
+}
+```
+
+#### Field breakdown
+
+* `user`: [User data](Public-API-endpoints#user-data) blob for the purged user.
+* `purged_by`: [User data](Public-API-endpoints#user-data) blob for the moderator who purged this user.
+
 ### `error`
 
 This is sent if there's an error resulting from one of your sent actions. The errors object will indicate what went wrong.
