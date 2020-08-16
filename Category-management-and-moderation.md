@@ -12,12 +12,6 @@ When editing the category, owners can change basic details about the category su
 
 Note that it is not possible to change the landing URL of an existing category.
 
-#### Goals
-
-A category must always have at least one active goal. Category owners may adjust what goals are available at any time, however this will not affect completed races, or races that are currently ongoing.
-
-The list of goals can include anything, and each goal will have its own leaderboard. Always consider carefully how to organise the category's goals, as once a race has been recorded for a goal it won't be possible to move the result to another leaderboard.
-
 #### Category info
 
 Category info will appear in the sidebar on the category home page, next to the list of races. Category owners may use this space as they see fit, within reason.
@@ -46,6 +40,12 @@ The following HTML tags are allowed in category info:
 * `<p>` (paragraph blocks)
 
 Aside from `<a>`, none of the above tags may have any attributes.
+
+### Manage goals
+
+A category must always have at least one active goal. Category owners may adjust what goals are available at any time, however this will not affect completed races, or races that are currently ongoing.
+
+The list of goals can include anything, and each goal will have its own leaderboard. Always consider carefully how to organise the category's goals, as once a race has been recorded for a goal it won't be possible to move the result to another leaderboard.
 
 ### Adding and removing owners
 
@@ -78,6 +78,20 @@ Moderators can monitor any race in their category. This includes editing races b
 ### Entrant disqualification
 
 Moderators may disqualify any race entrant who breaks the site [rules](Rules), fails to complete the race goal or otherwise is ineligble to complete the race. Moderators can also un-disqualify an entrant if there is a mistake. DQ/un-DQ is available from when the race timer starts. You will not be able to DQ/un-DQ entrants after a race is recorded, or one hour after an unrecorded race finishes, or when a race gets cancelled - whichever situation is reached first.
+
+### Chat moderation
+
+Moderators may delete messages or purge users from chat in any active race. To do so, click the "Toggle moderator action" button (an `!` exclaimation mark) located beneath the chat section, on the left.
+
+![](https://raw.githubusercontent.com/wiki/racetimeGG/racetime-app/chat-mod.png)
+
+This will add moderator actions to all applicable chat messages. Click the bin/trash icon to delete a message. Click the 🚫 icon to purge a user from chat, which will delete *all* messages they have sent. You can also delete messages sent by chat bots, but you cannot remove system messages.
+
+When a moderator deletes something, all other moderators in the room will get a system message about the deletion. Moderators may click on the "\<message deleted\>" link in order to view a deleted message. Note that if you refresh the page, deleted messages will be completely removed from chat.
+
+Using the `.log` [command](Help-and-support#chat-commands) to get a chat log download will include deleted messages if you are a moderator (don't worry, the same link will not show deleted messages to ordinary users).
+
+Once a race has concluded and the result recorded, chat messages can no longer be removed by moderators. Get in touch with site staff if you need to remove something from a recorded race.
 
 ### Recording finished races
 
