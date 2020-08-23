@@ -4,7 +4,7 @@ Superusers/Staff can typically perform any action.
 
 ## Category owner
 
-Each category has at least one assigned owner.
+Each category may have up to 5 owners and must always have at least one active user as an owner.
 
 Category owners can:
 
@@ -18,7 +18,7 @@ Category owners can:
 
 ## Category moderator
 
-Each category on the site may have a number of moderators (set by the category owner).
+Each category on the site may have a number of moderators (set by the category owner), typically up to a maximum of 10 moderators.
 
 Category moderators can:
 
