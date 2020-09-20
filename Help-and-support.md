@@ -188,6 +188,7 @@ also type in the following direct commands when in a race.
   `.comment That went great!`).
 * **.goal**: Print out the current goal and race info to the chat log.
 * **.log**: Print out a link to download the full chat log as a text dump.
+* **.csv**: Print out a link to download the race results as a CSV file (spreadsheet).
 * **.random**: Print out a random string. This command takes a number of different formats:
   * **.random bingo** - random 6-digit number (e.g. 150243)
   * **.random sm64** - random 5-digit number (e.g. 53256)
