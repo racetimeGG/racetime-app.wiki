@@ -2,6 +2,10 @@
 
 racetime.gg is a website for organising races online, with a focus on video games and speedruns. It is based on open-source code written mostly in Python and Django. We run this website as a non-commercial entity, with the goal of improving speedrunning and growing the community.
 
+### Brand and logo
+
+If you're looking for a copy of our site logo to use elsewhere, download the brand package here: [https://racetime.gg/brand](https://racetime.gg/brand). Please read the guidelines included in the archive when using these assets.
+
 ### Cookie information
 
 This site uses cookies to store information required to use this website. This includes your login information (if you have an account with us), and data used for security purposes such as bot recognition.
