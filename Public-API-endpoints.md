@@ -126,6 +126,7 @@ This endpoint includes all the basic information about the category shown on the
 * `streaming_required`: Boolean indicating if streaming is required in this category. Moderators may override this on a per-race basis.
 * `owners`: Array of [user data](#user-data) blobs for users who have ownership rights on the category.
 * `moderators`: Array of [user data](#user-data) blobs for users who can moderate the category.
+* `goals`: Array of strings naming the active goals in this category.
 * `current_races`: Array of races that are currently open or in progress, in summary form. Each race's information is the same as what's given in the [all races](#all-races) endpoint, excluding the `category` field.
 
 ## Past category races
