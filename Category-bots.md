@@ -487,3 +487,49 @@ Supply a user's hash ID to remove them from the race's monitors.
 It is not possible to remove the race room opener as a race monitor.
 
 Expected result: User's monitor permissions are revoked.
+
+## Start and edit races
+
+Your bot can open up race rooms and edit their details using the following two HTTP endpoints.
+
+As with WebSocket connections, you must pass an authorization token when using these two endpoints. This should be provided as a HTTP header in the form `Authorization: Bearer <token>`.
+
+Only HTTP POST requests are accepted. When submitting data, it is recommended that you set *all* fields mentioned below, as the default values for omitted fields are not the same as the initial values seen on the race forms the website uses.
+
+### Start a race
+
+**URL: `https://racetime.gg/o/<category>/startrace`**
+
+Form data:
+
+* `goal`: A string indicating a goal name. Goals are listed in the [category detail](Public-API-endpoints#Category-detail) endpoint.
+* `custom_goal`: A string indicating a custom goal name.
+  * Note that `goal` and `custom_goal` are mutually exclusive. Exactly one of these fields is **required**, and the other must be omitted.
+* `invitational`: Boolean, sets the race room to be invite-only if enabled.
+* `unlisted`: Boolean, sets the race room to be unlised if enabled. Only allowed if the category supports unlisted rooms.
+* `info`: String, giving useful information for race entrants, like a randomizer seed.
+* `start_delay`: Integer, number of seconds the countdown should run for. **Required.**
+* `time_limit`: Integer, maximum number of *hours* the race is allowed to run for. **Required.**
+* `streaming_required`: Boolean, indicates if race entrants must have a live stream to race. If not supplied, the category's default streaming rules are applied.
+* `auto_start`: Boolean, if true then the race will start as soon as everyone is ready. If false, it must be force-started.
+* `allow_comments`: Boolean, allows entrants to add a comment to their result when finished.
+* `allow_midrace_chat`: Boolean, allows users to chat while the race is ongoing (doesn't affect race monitors or moderators).
+* `allow_non_entrant_chat`: Boolean, allow users who are not entered in the race to chat (doesn't affect race monitors or moderators).
+* `chat_message_delay`: Integer, number of seconds to hold a message for before displaying it (doesn't affect race monitors or moderators). **Required.**
+
+### Edit a race
+
+**URL: `https://racetime.gg/o/<category>/<race>/edit`**
+
+Form data is the same as the start race endpoint, except:
+
+* `invitational` may **not** be changed (use the `make_open` or `make_invitational` action instead).
+* If the race has already started, the following fields may **not** be changed:
+  * `goal`
+  * `custom_goal`
+  * `start_delay`
+  * `time_limit`
+  * `streaming_required`
+  * `auto_start`
+
+Races may not be edited after they are finished, or cancelled.
