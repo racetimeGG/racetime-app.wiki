@@ -208,7 +208,10 @@ This endpoint covers everything you might want to know about a race. All the dat
 * `ended_at`: Date/time when the race ended, or null if it hasn't finished yet (ISO 8601 date).
 * `cancelled_at`: Date/time when the race was cancelled, or null if it hasn't been cancelled (ISO 8601 date).
   * Note: a race may be cancelled at any point before it's finished. If it was cancelled before the race started, `started_at` and `ended_at` will not be set. If it was cancelled after the race started, `started_at` will be set and `ended_at` will be equal to `cancelled_at`.
+* `unlisted`: Boolean indicating an unlisted race (hidden from category view except for moderators).
 * `time_limit`: The maximum amount of time the race may be in progress for once it starts (ISO 8601 duration).
+* `streaming_required`: Boolean indiciating if entrants are required to stream in this race.
+* `auto_start`: Boolean indicating if the race will start automatically when all entrants are ready.
 * `opened_by`: [User data](#user-data) blob for the user who opened the race room, or null if the room was opened by a bot. If present, this user is always a race monitor.
 * `monitors`: Array of [user data](#user-data) blobs for race monitors (in addition to the room opener) in this race.
 * `recordable`: Boolean indicating a race can be recorded once it's finished. A moderator may still opt to not record the race.
