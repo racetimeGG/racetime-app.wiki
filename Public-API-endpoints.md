@@ -6,6 +6,7 @@ These are the endpoints that are currently available on racetime.gg. Click on on
 * [Category leaderboards](#category-leaderboards) `<category>/leaderboards/data`
 * [Race detail](#race-detail) `<category>/<race>/data`
 * [Past user races](#past-user-races) `user/<user>/races/data`
+* [User search](#user-search) `user/search`
 
 ## General information
 
@@ -261,3 +262,16 @@ Parameters:
 Returns a list of all finished (but not cancelled) races that a user has entered. This list is paginated, and sorted by each race's completion time (the `ended_at` field), most recent first. 10 races are returned per page.
 
 This endpoint behaves similarly to the [past category races](#past-category-races) endpoint. Each race has the same data as the [all races](#all-races) endpoint, unless you enable `show_entrants`. If enabled, the races will additionally list entrant data in the same format used by the [race detail](#field-breakdown-entrant) endpoint.
+
+## User search
+
+**URL: `https://racetime.gg/user/search`**
+
+Parameters:
+* `name`: Match users whose name starts with the given string (case insensitive).
+* `scrim`: Match users with the given discriminator string (should be a set of four digits, e.g. '0844'). Exact match only.
+
+Alternate parameters:
+* `term`: Can be a name, partial name, or a name and discriminator (given in the form 'Name#1234'). Match users with the given data.
+
+Returns an array of matching [user data](#user-data) blobs.
