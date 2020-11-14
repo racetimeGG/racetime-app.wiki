@@ -517,6 +517,10 @@ Form data:
 * `allow_non_entrant_chat`: Boolean, allow users who are not entered in the race to chat (doesn't affect race monitors or moderators).
 * `chat_message_delay`: Integer (0-90), number of seconds to hold a message for before displaying it (doesn't affect race monitors or moderators). **Required.**
 
+Responses:
+* **201 Created**: If form is valid and race room is succesfully opened, a 201 is returned. The `Location` header will provide the URL of the opened race room.
+* **422 Unprocessable Entity**: If form is invalid, a 422 is returned. The content body (JSON) will contain an array of errors indicating what the problem(s) were.
+
 ### Edit a race
 
 **URL: `https://racetime.gg/o/<category>/<race>/edit`**
@@ -533,3 +537,8 @@ Form data is the same as the start race endpoint, except:
   * `auto_start`
 
 Races may not be edited after they are finished, or cancelled.
+
+
+Responses:
+* **200 OK**: If form is valid, a 200 is returned with an empty body.
+* **422 Unprocessable Entity**: If form is invalid, a 422 is returned. The content body (JSON) will contain an array of errors indicating what the problem(s) were.
