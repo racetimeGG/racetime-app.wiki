@@ -219,6 +219,7 @@ This endpoint covers everything you might want to know about a race. All the dat
 * `recorded`: Boolean indicating if the race has been recorded by a moderator.
 * `recorded_by`: [User data](#user-data) blob of the moderator who recorded this race.
 * `allow_comments`: Boolean indicating if users may add a glib remark after they finish racing.
+* `hide_comments`: Boolean indicating if entrant comments will be hidden until the race is finished (or cancelled).
 * `allow_midrace_chat`: Boolean indicating if users may chat while the race is in progress (does not affect monitors or moderators).
 * `allow_non_entrant_chat`: Boolean indicating if users who have not entered the race may chat while the race is in progress (does not affect moderators).
 * `chat_message_delay`: Length of time where chat messages will only appear for race monitors (ISO 8601 duration).
@@ -247,7 +248,8 @@ Each array item in the `entrants` list is broken down as follows:
 * `place_ordinal`: String ordinal version of `place`, e.g. "3rd".
 * `score`: Integer amount of points earned by this entrant on the relevant leaderboard. Note that this is **not** the entrant's current score (unless the race is in progress), it is the score they had when they *entered* the race, not after.
 * `score_change` Integer amount of points gained/lost as a result of this race, or null (not zero!) if race is not recorded.
-* `comment`: A string containing a pithy comeback supplied by the user post-race, or null if they have no comment.
+* `comment`: A string containing a pithy comeback supplied by the user post-race, or null if they have no comment. If `hide_comments` is true and the race has not concluded, this field is always null.
+* `has_comment`: A boolean indicating if the entrant has made a comment. This field is unaffected by the `hide_comments` setting.
 * `stream_live`: Boolean indicating if the user's stream is currently live. This is updated in real-time while a race is in progress, but once an entrant has finished, forfeited or been disqualified it will not be updated.
 * `stream_override`: Boolean indicating if a moderator overrode the streaming requirement for this race entrant, allowing them to ready up without their stream being online.
 
