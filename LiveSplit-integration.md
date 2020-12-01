@@ -1,7 +1,5 @@
 ## Using LiveSplit
 
-**_[May 5] Countdown timer bug_** - We're aware of a bug with the LiveSplit integration that causes the countdown to not work properly. If you're using the LiveSplit integration, beware of this as it may cause your timer to go out of sync with the site. We're looking to fix this bug as soon as we can. Apologies to everyone affected by this.
-
 ### Ensure you are using the latest version
 
 You will need to update LiveSplit to version 1.8.8 in order to use it with this site. If the auto-updater does not run when you open the application, visit [livesplit.org](https://livesplit.org/) to download the latest version.
