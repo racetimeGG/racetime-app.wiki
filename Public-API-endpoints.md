@@ -102,6 +102,7 @@ Returns a list of all open and ongoing races.
   * `custom`: A boolean indicating if the goal name was custom, or one of the pre-set category goals.
 * `info`: String containing additional information for race entrants, as set by the monitors.
 * `entrants_count`: Total number of entrants in this race (including DQ/forfeits).
+* `entrants_count_finished`: Total number of entrants that have finished (not counting DQ/forfeits).
 * `entrants_count_inactive`: Total number of entrants that have been DQed or forfieted.
 * `opened_at`: Date/time when the race was first created (ISO 8601 date).
 * `started_at`: Date/time when the race started, or null if it hasn't started yet (ISO 8601 date).
@@ -201,6 +202,7 @@ This endpoint covers everything you might want to know about a race. All the dat
   * `custom`: A boolean indicating if the goal name was custom, or one of the pre-set category goals.
 * `info`: String containing additional information for race entrants, as set by the monitors.
 * `entrants_count`: Total number of entrants in this race (including DQ/forfeits).
+* `entrants_count_finished`: Total number of entrants that have finished (not counting DQ/forfeits).
 * `entrants_count_inactive`: Total number of entrants that have been DQed or forfieted.
 * `entrants`: The entrants list, given as an array. Ordered by race status, then by finish position (if applicable), then by score (if available), and finally by name. See below for a breakdown of entrant data blobs.
 * `opened_at`: Date/time when the race was first created (ISO 8601 date).
