@@ -1,6 +1,6 @@
 ## Frequently asked questions
 
-If you're looking for answers, perhaps some of these tidbits will be of help. You can also look at our [help](https://racetime.gg/help) page for more detailed information about how to use the website.
+If you're looking for answers, perhaps some of these tidbits will be of help. You can also look at our [help](https://racetime.gg/about/help) page for more detailed information about how to use the website.
 
 ### What is racetime.gg anyway?
 
