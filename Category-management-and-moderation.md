@@ -47,6 +47,14 @@ A category must always have at least one active goal. Category owners may adjust
 
 The list of goals can include anything, and each goal will have its own leaderboard. Always consider carefully how to organise the category's goals, as once a race has been recorded for a goal it won't be possible to move the result to another leaderboard.
 
+### Adding and removing emotes
+
+Each category may have up to 50 emotes at any one time. Owners may add or remove emotes from their category on the relevant management page. Emotes must use CamelCase names, begin with a capital letter, and be under 16 characters.
+
+There are currently no global emotes and emotes are not shared between categories (but multiple categories may use the same emote name/image).
+
+All emotes must be under 16kb in size. We recommend using optimized PNG images for this purpose. Animated emotes are allowed, so long as they are within the size limit. Emotes are always displayed at 22x22 pixels, but you can upload larger images for retina support.
+
 ### Adding and removing owners
 
 Each category may have up to 5 active owners. Each owner has full administrative control over the category, including the ability to add/remove other owners, so take care who you trust with this authority.
