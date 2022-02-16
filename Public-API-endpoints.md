@@ -130,6 +130,7 @@ This endpoint includes all the basic information about the category shown on the
 * `moderators`: Array of [user data](#user-data) blobs for users who can moderate the category.
 * `goals`: Array of strings naming the active goals in this category.
 * `current_races`: Array of races that are currently open or in progress, in summary form. Each race's information is the same as what's given in the [all races](#all-races) endpoint, excluding the `category` field.
+* `emotes`: Object mapping emote names to their image URLs, e.g. `{"PogChamp":"https://racetime.gg/media/PogChamp.png"}`.
 
 ## Past category races
 
@@ -200,7 +201,9 @@ This endpoint covers everything you might want to know about a race. All the dat
 * `goal`: An object describing the race goal. Contains:
   * `name`: A string value indicating the current goal.
   * `custom`: A boolean indicating if the goal name was custom, or one of the pre-set category goals.
-* `info`: String containing additional information for race entrants, as set by the monitors.
+* `info`: String containing additional information for race entrants. This is a combination of `info_bot` and `info_user` (in that order).
+* `info_bot`: String containing additional information for race entrants, as set by race bots.
+* `info_user`: String containing additional information for race entrants, as set by the monitors.
 * `entrants_count`: Total number of entrants in this race (including DQ/forfeits).
 * `entrants_count_finished`: Total number of entrants that have finished (not counting DQ/forfeits).
 * `entrants_count_inactive`: Total number of entrants that have been DQed or forfieted.
