@@ -308,7 +308,10 @@ Example:
 
 This sets information that appears above info set by users on the site (if set). It is also possible to overwrite user-set info by supplying "info_user" as a data key (or "info", which is available for backwards compatibility).
 
+Newlines (`\n`) are allowed in the bot info, but only use these where necessary as it will reduce available space for the entrants list.
+
 **Note:** If you change the "info_user" field, it's highly recommended that you append to that value, rather than overwrite it, otherwise entrants may lose important information.
+
 
 Expected result: Race info is updated.
 
