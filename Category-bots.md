@@ -301,12 +301,14 @@ Example:
 {
   "action": "setinfo",
   "data": {
-    "info": "New race information goes here"
+    "info_bot": "New race information goes here"
   }
 }
 ```
 
-**Note:** If the race already has something in the info field, it's highly recommended that you append to that value, rather than overwrite it, otherwise entrants may lose important information.
+This sets information that appears above info set by users on the site (if set). It is also possible to overwrite user-set info by supplying "info_user" as a data key (or "info", which is available for backwards compatibility).
+
+**Note:** If you change the "info_user" field, it's highly recommended that you append to that value, rather than overwrite it, otherwise entrants may lose important information.
 
 Expected result: Race info is updated.
 
