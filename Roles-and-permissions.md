@@ -12,6 +12,7 @@ Category owners can:
   * This includes the name, box art, info sidebar, goals and leaderboads, and whether races in the category require entrants to stream
 * Add or remove other category owners
 * Add or remove category moderators
+* Add or remove category emotes
 * Authorize and de-authorize category bots
 * View the category audit log (logs any previous changes made to the category)
 * Perform any action that category moderators can perform
