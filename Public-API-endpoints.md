@@ -15,6 +15,7 @@ The following information applies to all public API requests.
 * Only HTTP GET requests are allowed.
 * Authorization for these endpoints is not required.
 * Response format is always JSON (`application/json`).
+* All date/time information is given in UTC.
 
 ### The `X-Exact-Date` header
 
