@@ -510,14 +510,20 @@ Form data:
 * `goal`: A string indicating a goal name. Goals are listed in the [category detail](Public-API-endpoints#Category-detail) endpoint.
 * `custom_goal`: A string indicating a custom goal name.
   * Note that `goal` and `custom_goal` are mutually exclusive. Exactly one of these fields is **required**, and the other must be omitted.
+* `team_race`: Boolean, initiates a team race instead of a regular one.
 * `invitational`: Boolean, sets the race room to be invite-only if enabled.
 * `unlisted`: Boolean, sets the race room to be unlised if enabled. Only allowed if the category supports unlisted rooms.
-* `info`: String, giving useful information for race entrants, like a randomizer seed.
+* `info_user`: String, giving useful information for race entrants, e.g. "Start at 10:00 PST". Can be edited by race monitors.
+* `info_bot`: String, giving useful information for race entrants, e.g. a seed URL. Can only be edited by bots.
+* `require_even_teams`: Boolean, requires all teams to have the same number of entrants before the race can start. Only applicable if `team_race` is true.
 * `start_delay`: Integer (10-60), number of seconds the countdown should run for. **Required.**
 * `time_limit`: Integer (1-72), maximum number of *hours* the race is allowed to run for. **Required.**
+* `time_limit_auto_complete`: Boolean, changes race behaviour if everyone forfiets (race is considered completed/recordable instead of cancelled).
 * `streaming_required`: Boolean, indicates if race entrants must have a live stream to race. If not supplied, the category's default streaming rules are applied. If the category does not allow streaming rules to be overridden, this field is ignored.
 * `auto_start`: Boolean, if true then the race will start as soon as everyone is ready. If false, it must be force-started.
 * `allow_comments`: Boolean, allows entrants to add a comment to their result when finished.
+* `hide_comments`: Boolean, causes comments to be hidden until the race is finished. Only applicable if `allow_comments` is true.
+* `allow_prerace_chat`: Boolean, allows users to chat before the race begins (doesn't affect race monitors or moderators).
 * `allow_midrace_chat`: Boolean, allows users to chat while the race is ongoing (doesn't affect race monitors or moderators).
 * `allow_non_entrant_chat`: Boolean, allow users who are not entered in the race to chat (doesn't affect race monitors or moderators).
 * `chat_message_delay`: Integer (0-90), number of seconds to hold a message for before displaying it (doesn't affect race monitors or moderators). **Required.**
