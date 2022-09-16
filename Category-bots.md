@@ -493,6 +493,24 @@ It is not possible to remove the race room opener as a race monitor.
 
 Expected result: User's monitor permissions are revoked.
 
+### `override_stream`
+
+Override an entrant's streaming requirement, allowing them to race without a live stream.
+
+Example:
+```json
+{
+  "action": "override_stream",
+  "data": {
+    "user": "<hashid>"
+  }
+}
+```
+
+Supply a user's hash ID to grant them a stream override.
+
+Expected result: User can ready up without streaming.
+
 ## Start and edit races
 
 Your bot can open up race rooms and edit their details using the following two HTTP endpoints.
