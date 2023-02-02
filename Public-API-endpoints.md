@@ -278,7 +278,7 @@ This endpoint behaves similarly to the [past category races](#past-category-race
 
 Parameters:
 * `name`: Match users whose name starts with the given string (case insensitive).
-* `scrim`: Match users with the given discriminator string (should be a set of four digits, e.g. '0844'). Exact match only.
+* `discriminator`: Match users with the given discriminator string (should be a set of four digits, e.g. '0844'). Exact match only.
 
 Alternate parameters:
 * `term`: Can be a name, partial name, or a name and discriminator (given in the form 'Name#1234'). Match users with the given data.
