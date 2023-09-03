@@ -77,7 +77,7 @@ Messages will be delivered as long as you keep the WebSocket open. There are sev
 
 ### `chat.history`
 
-This is sent in response to a [gethistory](#gethistory) action (see below). It contains the 100 most recent chat messages, as an array of objects.
+This is sent in response to a [gethistory](#gethistory) action (see below). It contains all pinned messages and the 100 most recent chat messages, as an array of objects.
 
 Example message:
 ```
@@ -112,7 +112,9 @@ Example message:
     "highlight": <bool>,
     "is_bot": <bool>,
     "is_system": <bool>,
-    "delay": "<iso duration string>"
+    "is_pinned": <bool>,
+    "delay": "<iso duration string>",
+    "actions" { <action objects> }
   }
 }
 ```
@@ -128,6 +130,36 @@ Example message:
 * `highlight`: Boolean that indicates if this message should be highlighted. Certain important system messages (such as the race starting) will be highlighted.
 * `is_bot`: Boolean that indicates if this message came from a bot.
 * `is_system`: Boolean that indicates if this message came from the system.
+* `is_pinned`: Boolean that indicates if this message is currently pinned.
+* `actions`: Action buttons to be presented below this message, if any. For more details, see [action buttons](#action-buttons) section.
+
+### `chat.pin`
+
+This is sent when an existing chat message is pinned.
+
+Example message:
+```
+{
+  "type": "chat.pin",
+  "message": { ... }
+}
+```
+
+The message object is the same as in [chat.message](#chatmessage).
+
+### `chat.unpin`
+
+This is sent when an existing chat message is un-pinned.
+
+Example message:
+```
+{
+  "type": "chat.pin",
+  "message": { ... }
+}
+```
+
+The message object is the same as in [chat.message](#chatmessage).
 
 ### `chat.delete`
 
@@ -270,6 +302,8 @@ Example:
   "action": "message",
   "data": {
     "message": "Your message goes here",
+    "pinned": <bool>,
+    "actions": <object or null>,
     "guid": "<random string>"
   }
 }
@@ -277,7 +311,43 @@ Example:
 
 **Note:** The `guid` field should be set to a random string for each message action you do, in order to prevent duplicate messages. This means you can re-send the same message again if you're not sure it was delivered, since if two messages arrive with the same GUID the second one will be ignored.
 
+If `pinned` is set to true, the sent message will be automatically pinned.
+
+If `actions` is provided, action buttons will appear below your message for users to click on. See [action buttons](#action-buttons) section for more details.
+
 Expected result: Message is sent to the race room.
+
+### `pin_message`
+
+Pin a chat message.
+
+Example:
+```json
+{
+  "action": "pin_message",
+  "data": {
+    "message": "<hashid>"
+  }
+}
+```
+
+Expected result: Message will be pinned to the top of chat.
+
+### `unpin_message`
+
+Un-pin a chat message.
+
+Example:
+```json
+{
+  "action": "unpin_message",
+  "data": {
+    "message": "<hashid>"
+  }
+}
+```
+
+Expected result: Message will be un-pinned from the top of chat and put back in the main chat pane (or removed if its past the scrollback limit).
 
 ### `ping`
 
@@ -571,3 +641,104 @@ Races may not be edited after they are finished, or cancelled.
 Responses:
 * **200 OK**: If form is valid, a 200 is returned with an empty body.
 * **422 Unprocessable Entity**: If form is invalid, a 422 is returned. The content body (JSON) will contain an array of errors indicating what the problem(s) were.
+
+## Action buttons
+
+![](botaction.png)
+
+When sending chat messages, you can include up to four action buttons for users to click on, giving a quick and easy shortcut for your bot's most important features. Actions can do one of three things:
+
+* Send a chat message immediately
+* Show a survey modal allowing the user to select options
+* Open a URL (in a new tab)
+
+The Python `racetime-bot` library includes the `msg_actions` module, with classes to represent actions, surveys, and survey questions. It is recommended to use this when building bot actions, but if you're not using Python you can instead build actions using JSON blobs.
+
+### Action syntax
+
+Each action should be provided in the `message` data as an object. Here is a minimal example of two actions, one that sends a chat message when clicked, and one that opens a URL:
+
+```json
+{
+  "action": "message",
+  "data": {
+    "message": "Your message goes here",
+    "pinned": <bool>,
+    "actions": {
+        "Roll a seed": {
+            "message": "!roll default",
+        },
+        "Help": {
+            "url": "https://www.google.com?q=How+do+I+rando"
+        }
+    },
+    "guid": "<random string>"
+  }
+}
+```
+
+Additional fields can be added to actions to customise them further. See below for more details.
+
+### Action data
+
+Each action is an object containing the following fields:
+
+* `message` (str): required if `url` is not present. This is the message that will be automatically sent by the user when the button is clicked.
+* `url` (str): required if `message` is not present. URL that the button will link to.
+* `help_text` (str): optional. Appears as title text when hovering over the button.
+* `survey` (array): optional. A set of questions to pose to the user before submitting the message. Does not work with `url` actions.
+* `submit` (str): optional. Sets the text for the submit button on the survey modal. Has no effect if there is no survey.
+
+### Using surveys
+
+![](botsurvey.png)
+
+To build a survey, you need to supply an array of one or more questions for the user to answer. These will be rendered as a modal form. Once the user submits this form, the `message` will be sent. You can use the survey answers within the message using string interpolation.
+
+Each question in a survey is an object containing the following fields:
+
+* `name` (str): required. Identifies the value when sending a message.
+* `label` (str): required. Friendly name for the question that appears to the user.
+* `default` (str): optional. If set, provides a default value.
+* `help_text` (str): optional. Extra text that appears below the input field.
+* `type` (str): required. One of `'input'`, `'bool'`, `'radio'` or `'select'`.
+* `placeholder` (str): optional. Only applies to `input` type - sets the placeholder text in the field.
+* `options` (object): required if type is `radio` or `select`. A set of options the user can choose from, e.g. `{"off": "Off", "part": "Partial"}`.
+
+Putting it all together, here is an example message with an action button and a survey:
+
+```json
+{
+  "action": "message",
+  "data": {
+    "message": "Welcome! Use the button below to get your seed. 🐦",
+    "pinned": <bool>,
+    "actions": {
+        "Get a tasty seed": {
+            "message": "!roll ${preset} ranked=${ranked} enemizer=${enemizer}",
+            "submit": "Give me seeds!",
+            "survey": [
+                {
+                    "name": "preset",
+                    "label": "Preset",
+                    "type": "select",
+                    "options": {"standard": "Standard", "toasty": "Extra Toasty", "easy": "Easy mode"}
+                }, {
+                    "name": "ranked",
+                    "label": "Ranked mode",
+                    "type": "bool",
+                    "help_text": "Enabling ranked mode will draw this seed from the current ladder tournament league division"
+                }, {
+                    "name": "enemizer"
+                    "label": "Enemizer",
+                    "type": "radio",
+                    "options": {"off": "Off", "partial": "Partial", "full": "Full"},
+                    "default": "off"
+                }
+            ]
+        }
+    },
+    "guid": "<random string>"
+  }
+}
+```
