@@ -727,7 +727,7 @@ Putting it all together, here is an example message with an action button and a 
                     "name": "ranked",
                     "label": "Ranked mode",
                     "type": "bool",
-                    "help_text": "Enabling ranked mode will draw this seed from the current ladder tournament league division"
+                    "help": "Enabling ranked mode will draw this seed from the current ladder tournament league division"
                 }, {
                     "name": "enemizer"
                     "label": "Enemizer",
