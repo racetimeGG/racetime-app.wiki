@@ -663,7 +663,7 @@ Each action should be provided in the `message` data as an object. Here is a min
   "action": "message",
   "data": {
     "message": "Your message goes here",
-    "pinned": <bool>,
+    "pinned": false,
     "actions": {
         "Roll a seed": {
             "message": "!roll default",
@@ -685,7 +685,7 @@ Each action is an object containing the following fields:
 
 * `message` (str): required if `url` is not present. This is the message that will be automatically sent by the user when the button is clicked.
 * `url` (str): required if `message` is not present. URL that the button will link to.
-* `help_text` (str): optional. Appears as title text when hovering over the button.
+* `help` (str): optional. Appears as title text when hovering over the button.
 * `survey` (array): optional. A set of questions to pose to the user before submitting the message. Does not work with `url` actions.
 * `submit` (str): optional. Sets the text for the submit button on the survey modal. Has no effect if there is no survey.
 
@@ -700,7 +700,7 @@ Each question in a survey is an object containing the following fields:
 * `name` (str): required. Identifies the value when sending a message.
 * `label` (str): required. Friendly name for the question that appears to the user.
 * `default` (str): optional. If set, provides a default value.
-* `help_text` (str): optional. Extra text that appears below the input field.
+* `help` (str): optional. Extra text that appears below the input field.
 * `type` (str): required. One of `'input'`, `'bool'`, `'radio'` or `'select'`.
 * `placeholder` (str): optional. Only applies to `input` type - sets the placeholder text in the field.
 * `options` (object): required if type is `radio` or `select`. A set of options the user can choose from, e.g. `{"off": "Off", "part": "Partial"}`.
@@ -712,7 +712,7 @@ Putting it all together, here is an example message with an action button and a 
   "action": "message",
   "data": {
     "message": "Welcome! Use the button below to get your seed. 🐦",
-    "pinned": <bool>,
+    "pinned": true,
     "actions": {
         "Get a tasty seed": {
             "message": "!roll ${preset} ranked=${ranked} enemizer=${enemizer}",
