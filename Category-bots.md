@@ -106,10 +106,12 @@ Example message:
     "id": "<string>",
     "user": { <user info object> },
     "bot": "<string>",
+    "direct_to": { <user info object> },
     "posted_at": "<iso date string>"
     "message": "<string>",
     "message_plain": "<string>",
     "highlight": <bool>,
+    "is_dm": <bool>,
     "is_bot": <bool>,
     "is_system": <bool>,
     "is_pinned": <bool>,
@@ -124,14 +126,41 @@ Example message:
 * `id`: A unique identifier for this chat message.
 * `user`: [User data](Public-API-endpoints#user-data) blob for the user who posted this message, or null if the message is from the system or a bot.
 * `bot`: String name of the bot who posted this message, null if this is not a bot message.
+* `direct_to`: User data for user who recieved this message as a DM. As it is not possible for bots to read DMs currently, expect this to always be null.
 * `posted_at`: Date/time this message was posted (ISO 8601 date).
 * `message`: The actual message.
 * `message_plain`: Same as `message`, but without the formatting tokens present in some system messages that are [parsed](https://github.com/racetimeGG/racetime-app/blob/2723d335b9ddd68f178931b100b360b673f11fe5/racetime/static/racetime/script/race.js#L90-L94) by the frontend.
 * `highlight`: Boolean that indicates if this message should be highlighted. Certain important system messages (such as the race starting) will be highlighted.
+* `is_dm`: Boolean that indicates if this is a direct message.
 * `is_bot`: Boolean that indicates if this message came from a bot.
 * `is_system`: Boolean that indicates if this message came from the system.
 * `is_pinned`: Boolean that indicates if this message is currently pinned.
 * `actions`: Action buttons to be presented below this message, if any. For more details, see [action buttons](#action-buttons) section.
+
+### `chat.dm`
+
+This is sent in real-time when a direct message is available. DMs may be sent by users or bots.
+
+It is not currently possible for bots to retrieve the contents of direct messages. However, it is also not possible for bots to receieve messages, only send them. So the main use of this event is to verify a DM you've sent has been delivered.
+
+Example message:
+```
+{
+  "type": "chat.dm",
+  "message": "<string>",
+  "from_user": { <user info object> },
+  "from_bot": "<string>",
+  "to": { <user info object> },
+}
+```
+
+#### Field breakdown
+
+* `message`: A unique identifier for this chat message.
+* `from_user`: Minimal user data blob for the user who sent this message, or null if the message is from a bot.
+  * Only `id`, `full_name`, `name` and `discriminator` fields are present in this blob.
+* `from_bot`: String name of the bot who sent this message, null if this is not a bot message.
+* `to`: Minimal user data blob for the user who should receive this message. Has the same fields as `from_user`.
 
 ### `chat.pin`
 
@@ -304,6 +333,7 @@ Example:
     "message": "Your message goes here",
     "pinned": <bool>,
     "actions": <object or null>,
+    "direct_to": <string or null>,
     "guid": "<random string>"
   }
 }
@@ -314,6 +344,8 @@ Example:
 If `pinned` is set to true, the sent message will be automatically pinned.
 
 If `actions` is provided, action buttons will appear below your message for users to click on. See [action buttons](#action-buttons) section for more details.
+
+If `direct_to` is provided, it should match a user's hash ID. The message will be sent as a DM, only visible to that user. Note that DMs cannot contain action buttons or be pinned.
 
 Expected result: Message is sent to the race room.
 
