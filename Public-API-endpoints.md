@@ -140,6 +140,7 @@ This endpoint includes all the basic information about the category shown on the
 Parameters:
 * `show_entrants`: If set to `true`, `yes` or `1`, include entrant data for each race returned.
 * `page`: Set to a positive integer (starting from 1) to retrieve paginated data.
+* `per_page`: Set to an integer between 10 and 100 (default 10) to change how many races are returned per page.
 
 Returns a list of all completed (finished and cancelled) races in a category. This list is paginated, and sorted by each race's completion time (the `ended_at` field), most recent first. 10 races are returned per page.
 
@@ -268,6 +269,7 @@ Each array item in the `entrants` list is broken down as follows:
 Parameters:
 * `show_entrants`: If set to `true`, `yes` or `1`, include entrant data for each race returned.
 * `page`: Set to a positive integer (starting from 1) to retrieve paginated data.
+* `per_page`: Set to an integer between 10 and 100 (default 10) to change how many races are returned per page.
 
 Returns a list of all finished (but not cancelled) races that a user has entered. This list is paginated, and sorted by each race's completion time (the `ended_at` field), most recent first. 10 races are returned per page.
 
