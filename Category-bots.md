@@ -613,6 +613,14 @@ Supply a user's hash ID to grant them a stream override.
 
 Expected result: User can ready up without streaming.
 
+## Category detail (authenticated)
+
+**URL: `https://racetime.gg/o/<category>/data`**
+
+This is the same as the regular [category detail](Public-API-endpoints#Category-detail) and returns the same data, except it includes unlisted races in `current_races`, which are normally hidden from public view.
+
+YHou must pass an authorization token to this endpoint in the form of a HTTP header, i.e. `Authorization: Bearer <token>`.
+
 ## Start and edit races
 
 Your bot can open up race rooms and edit their details using the following two HTTP endpoints.
@@ -633,6 +641,8 @@ Form data:
 * `team_race`: Boolean, initiates a team race instead of a regular one (default: false).
 * `invitational`: Boolean, sets the race room to be invite-only if enabled (default: false).
 * `unlisted`: Boolean, sets the race room to be unlised if enabled. Only allowed if the category supports unlisted rooms (default: false).
+* `partitionable`: Boolean, sets the room to be a 1v1 ladder race. Only available if category is opted-in to the 1v1 ladder beta.
+* `hide_entrants`: Boolean, sets the room to have anonymised entrants, and also disables pre-race and mid-race chat. Only available if category is opted-in to the anonymised races beta.
 * `ranked`: Boolean, sets the race to ranked, meaning the result is recordable after completion (default: true).
 * `info_user`: String, giving useful information for race entrants, e.g. "Start at 10:00 PST". Can be edited by race monitors.
 * `info_bot`: String, giving useful information for race entrants, e.g. a seed URL. Can only be edited by bots.
