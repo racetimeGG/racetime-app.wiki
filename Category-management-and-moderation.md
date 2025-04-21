@@ -112,3 +112,35 @@ If a race is unrecorded (or not recordable in the first place), it will not be u
 A race that has a custom goal set, or which has the "recordable" option unticked by one of the race monitors will not be available for moderators to record.
 
 Races that are cancelled before they finish, or in which all entrants forfeit will not be recorded.
+
+## Beta features
+
+The following features are currently only available if a category owner manually opts-in to using them. At the moment, they have not been thourougly tested and so aren't recommended unless you're prepared for things to possibly go a bit wrong. Please read the whole section below before deciding to enable any of these features. If you have questions, contact us on Discord.
+
+### 1v1 ladder races
+
+Enabling this will allow races to be created in 1v1 ladder mode. This mode introduces a number of changes.
+
+When entrants join the room, they will not be able to ready up, and the race will not automatically start at any point. Once the race is ready to begin, a monitor (or bot) will enact the "Partition" action, which replaces the usual "Force start".
+
+Partitioning will close down the original race room, and create a set of anonymised 1v1 race rooms for each chosen pair of entrants. Pairing is done automatically based on current rank (or randomly if there is no ranking data). Entrants will be automatically redirected to their race room.
+
+Once the partitioning is done, entrants must complete their race, they will not be allowed to quit.
+
+The 1v1 rooms are automatically anonymised (see "hidden entrants" below) even if the original race room is not.
+
+Each 1v1 race room can be recorded individually. The original race room will be in a cancelled state.
+
+This feature is not compatible with team races.
+
+### Hidden entrants
+
+Enabling this will allow races to be created in "hidden entrants" mode. Entrant identities will be anonymised with pseudonyms until the race is complete.
+
+Under this mode, pre-race and mid-race chat will be automatically disabled. Only race monitors/moderators will be able to post in chat. Note that chat messages are **not anonymised** so if you are a monitor/mod, be careful using chat.
+
+Once the race is completed, entrant identities will be revealed and the race can be recorded as normal. If a user undoes their finish after this, the race will stay un-anonymised.
+
+Races with hidden entrants have their spectator page disabled. You can still see which entrants have a live Twitch stream, but you cannot see their channel identity. If the race requires streaming, entrants must still go live before they ready up.
+
+This feature is not compatible with team races.
