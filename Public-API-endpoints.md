@@ -94,6 +94,7 @@ Returns a list of all open and ongoing races.
     * `in_progress`
     * `finished`
     * `cancelled`
+    * `partitioned` (only for ladder 1v1 races)
   * `verbose_value`: A user-parsable status text, e.g. "In progress".
   * `help_text`: Describes the status, e.g. "Race is in progress".
 * `url`: URL for the main race page.
@@ -193,6 +194,7 @@ This endpoint covers everything you might want to know about a race. All the dat
     * `in_progress`
     * `finished`
     * `cancelled`
+    * `partitioned` (only for ladder 1v1 races)
   * `verbose_value`: A user-parsable status text, e.g. "In progress".
   * `help_text`: Describes the status, e.g. "Race is in progress".
 * `url`: URL for the main race page.
@@ -220,6 +222,7 @@ This endpoint covers everything you might want to know about a race. All the dat
 * `unlisted`: Boolean indicating an unlisted race (hidden from category view except for moderators).
 * `time_limit`: The maximum amount of time the race may be in progress for once it starts (ISO 8601 duration).
 * `time_limit_auto_complete`: Boolean indicating race behaviour if the time limit is reached. If false, the race will be cancelled. If true, the race will be completed (and may still be recorded).
+* `require_even_teams`: Boolean indicating if teams must be balanced for the race to start.
 * `streaming_required`: Boolean indiciating if entrants are required to stream in this race.
 * `auto_start`: Boolean indicating if the race will start automatically when all entrants are ready.
 * `opened_by`: [User data](#user-data) blob for the user who opened the race room, or null if the room was opened by a bot. If present, this user is always a race monitor.
@@ -227,8 +230,12 @@ This endpoint covers everything you might want to know about a race. All the dat
 * `recordable`: Boolean indicating a race can be recorded once it's finished. A moderator may still opt to not record the race.
 * `recorded`: Boolean indicating if the race has been recorded by a moderator.
 * `recorded_by`: [User data](#user-data) blob of the moderator who recorded this race.
+* `disqualify_unready`: Boolean indicating if users will be disqualified if they are entered into the race but do not ready up (only applies to 1v1 ladder races)
 * `allow_comments`: Boolean indicating if users may add a glib remark after they finish racing.
 * `hide_comments`: Boolean indicating if entrant comments will be hidden until the race is finished (or cancelled).
+* `hide_entrants`: Boolean indiciating if entrant identities are currently anonymised.
+* `chat_restricted`: Boolean indicating if chat restrictions are currently in place (due to `allow_prerace_chat` or other settings).
+* `allow_prerace_chat`: Boolean indicating if users may chat while the race is preparing (does not affect monitors or moderators).
 * `allow_midrace_chat`: Boolean indicating if users may chat while the race is in progress (does not affect monitors or moderators).
 * `allow_non_entrant_chat`: Boolean indicating if users who have not entered the race may chat while the race is in progress (does not affect moderators).
 * `chat_message_delay`: Length of time where chat messages will only appear for race monitors (ISO 8601 duration).
@@ -238,11 +245,13 @@ This endpoint covers everything you might want to know about a race. All the dat
 Each array item in the `entrants` list is broken down as follows:
 
 * `user`: [User data](#user-data) blob for this entrant.
+  * If `hide_entrants` is enabled, this data will be anonymised.
 * `status`: An object describing the entrant's current status. Contains:
   * `value`: A machine-parsable status text. Possible values are: 
     * `requested` (requested to join)
     * `invited` (invited to join)
     * `declined` (declined invitation)
+    * `partitioned` (moved to a 1v1 race room, only for 1v1 ladder races)
     * `ready`
     * `not_ready`
     * `in_progress`
