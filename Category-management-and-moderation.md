@@ -125,6 +125,8 @@ When entrants join the room, they will not be able to ready up, and the race wil
 
 Partitioning will close down the original race room, and create a set of anonymised 1v1 race rooms for each chosen pair of entrants. Pairing is done automatically based on current rank (or randomly if there is no ranking data). Entrants will be automatically redirected to their race room.
 
+If the room has an odd number of entrants joined at time of partitioning, the entrant who most recently joined will be automatically removed before pairings are made.
+
 Once the partitioning is done, entrants must complete their race, they will not be allowed to quit.
 
 The 1v1 rooms are automatically anonymised (see "hidden entrants" below) even if the original race room is not.
