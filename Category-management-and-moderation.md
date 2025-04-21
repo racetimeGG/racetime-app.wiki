@@ -117,6 +117,22 @@ Races that are cancelled before they finish, or in which all entrants forfeit wi
 
 The following features are currently only available if a category owner manually opts-in to using them. At the moment, they have not been thourougly tested and so aren't recommended unless you're prepared for things to possibly go a bit wrong. Please read the whole section below before deciding to enable any of these features. If you have questions, contact us on Discord.
 
+### Hidden entrants
+
+Enabling this will allow races to be created in "hidden entrants" mode. Entrant identities will be anonymised with pseudonyms until the race is complete.
+
+Under this mode, pre-race and mid-race chat will be automatically disabled. Only race monitors/moderators will be able to post in chat. 
+
+Once the race is completed, entrant identities will be revealed and the race can be recorded as normal. If a user undoes their finish after this, the race will stay un-anonymised.
+
+Races with hidden entrants have their spectator page disabled. You can still see which entrants have a live Twitch stream, but you cannot see their channel identity. If the race requires streaming, entrants must still go live before they ready up.
+
+Important limitations:
+* Chat messages are **not anonymised**. Only monitors/moderators can post in chat with this setting enabled, but if they do so their identity will be shown (but will not be linkable to any entrant in the race). If you are a monitor/mod, be careful using chat.
+* Similarly, monitor and mod actions like enabling stream override will identify the monitor/mod in question.
+* It is technically possible via inspecting source code for race monitors and moderators to identify entrants if they go looking hard enough. Because of this limitation, you will need to operate an honour system of sorts, at least for now.
+* This feature is not compatible with team races.
+
 ### 1v1 ladder races
 
 Enabling this will allow races to be created in 1v1 ladder mode. This mode introduces a number of changes.
@@ -129,20 +145,10 @@ If the room has an odd number of entrants joined at time of partitioning, the en
 
 Once the partitioning is done, entrants must complete their race, they will not be allowed to quit.
 
-The 1v1 rooms are automatically anonymised (see "hidden entrants" below) even if the original race room is not.
+The 1v1 rooms are automatically unlisted and anonymised (see "hidden entrants" above) even if the original race room is not. All other settings are inherited from the original race room.
 
 Each 1v1 race room can be recorded individually. The original race room will be in a cancelled state.
 
-This feature is not compatible with team races.
-
-### Hidden entrants
-
-Enabling this will allow races to be created in "hidden entrants" mode. Entrant identities will be anonymised with pseudonyms until the race is complete.
-
-Under this mode, pre-race and mid-race chat will be automatically disabled. Only race monitors/moderators will be able to post in chat. Note that chat messages are **not anonymised** so if you are a monitor/mod, be careful using chat.
-
-Once the race is completed, entrant identities will be revealed and the race can be recorded as normal. If a user undoes their finish after this, the race will stay un-anonymised.
-
-Races with hidden entrants have their spectator page disabled. You can still see which entrants have a live Twitch stream, but you cannot see their channel identity. If the race requires streaming, entrants must still go live before they ready up.
-
-This feature is not compatible with team races.
+Important limitations
+* The same limitations listed above for hidden entrants applies to the individual 1v1 race rooms this mode creates.
+* This feature is not compatible with team races.
