@@ -619,7 +619,7 @@ Expected result: User can ready up without streaming.
 
 This is the same as the regular [category detail](Public-API-endpoints#Category-detail) and returns the same data, except it includes unlisted races in `current_races`, which are normally hidden from public view.
 
-YHou must pass an authorization token to this endpoint in the form of a HTTP header, i.e. `Authorization: Bearer <token>`.
+You must pass an authorization token to this endpoint in the form of a HTTP header, i.e. `Authorization: Bearer <token>`.
 
 ## Start and edit races
 
