@@ -239,6 +239,7 @@ This endpoint covers everything you might want to know about a race. All the dat
 * `allow_midrace_chat`: Boolean indicating if users may chat while the race is in progress (does not affect monitors or moderators).
 * `allow_non_entrant_chat`: Boolean indicating if users who have not entered the race may chat while the race is in progress (does not affect moderators).
 * `chat_message_delay`: Length of time where chat messages will only appear for race monitors (ISO 8601 duration).
+* `bot_meta`: Object containing custom data (see the [setmeta](https://github.com/racetimeGG/racetime-app/wiki/Category-bots#setmeta) command for further details).
 
 #### Field breakdown (entrant)
 
