@@ -417,6 +417,30 @@ Newlines (`\n`) are allowed in the bot info, but only use these where necessary 
 
 Expected result: Race info is updated.
 
+### `setmeta`
+
+Update the race `bot_meta` field.
+
+Example:
+```json
+{
+  "action": "setmeta",
+  "data": {
+    "custom_key": "You can set any data you like here",
+    "rigged": false,
+    "seed": {"number": 42, "string": "long"}
+  }
+}
+```
+
+This sets information that appears in the `bot_meta` field in the race detail JSON data. This field is not visible anywhere on the site except for API requests. It can be used to share information between bots operating in the same category, or to store race metadata in a semi-permanent fashion.
+
+You can set any data you like, and it will be appended/merged with any existing data. The total JSON string must not exceed 2048 characters in length. You can set data fields to `null` in order to clear them.
+
+Note that `setmeta` does a **shallow merge**, in the above example the `seed` key will be overwritten entirely, even if there was already `seed` data in the `bot_meta` field.
+
+Expected result: Race bot meta is updated.
+
 ### `make_open`
 
 Change the race state from invitational to open.
