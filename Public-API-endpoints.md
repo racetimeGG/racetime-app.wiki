@@ -17,9 +17,9 @@ The following information applies to all public API requests.
 * Response format is always JSON (`application/json`).
 * All date/time information is given in UTC.
 
-### The `X-Exact-Date` header
+### The `X-Date-Exact` header
 
-As this site is about racing, timing is important to get right. Along with the JSON response, all API endpoints will also have an `X-Exact-Date` HTTP response header, which will contain the current date/time in standard ISO format, precise to the last millisecond. You can use this to account for differences between the server's clock and your local one, plus latency to the server.
+As this site is about racing, timing is important to get right. Along with the JSON response, all API endpoints will also have an `X-Date-Exact` HTTP response header, which will contain the current date/time in standard ISO format, precise to the last millisecond. You can use this to account for differences between the server's clock and your local one, plus latency to the server.
 
 Although datestamps are given with millisecond prevision, given the nature of the web and latency you should not assume the data given is actually accurate to that degree. As a rule, when displaying data times should be rounded to the nearest decisecond, at most.
 
@@ -174,7 +174,7 @@ Replace <category> with the category slug, e.g. For OoTR use `ootr`, and <race> 
 
 This endpoint covers everything you might want to know about a race. All the data shown on the race page, except for chat messages, is provided. A full breakdown of entrants is also here, which is sorted by race status and finish position, as appropriate.
 
-**Note:** For races in progress, the timer is not part of the API response, since the API is cached it would be impossible to update this in real-time. To work out the timer, you should use the value of `started_at` (and the `X-Exact-Date` header to account for clock sync inaccuracy - see above) and `ended_at` (if the race has concluded).
+**Note:** For races in progress, the timer is not part of the API response, since the API is cached it would be impossible to update this in real-time. To work out the timer, you should use the value of `started_at` (and the `X-Date-Exact` header to account for clock sync inaccuracy - see above) and `ended_at` (if the race has concluded).
 
 #### Field breakdown
 
