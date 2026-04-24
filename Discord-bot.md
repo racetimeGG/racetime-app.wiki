@@ -26,24 +26,24 @@ To add a new race announcer, you will need to know the slug of the category (or 
 
 To determine this, first find the category page on the site. Then simply take the last part of the URL to get the slug, so for example the [Ocarina of Time Randomizer](https://racetime.gg/ootr) category slug is **ootr**, the last part of the URL: https\://racetime.gg/**ootr**.
 
-Once you know the slug, add an announcer using the `!rtadd` command:
+Once you know the slug, add an announcer using the `/rtadd` slash command:
 
 ```
-!rtadd #general ootr
+/rtadd channel:general category:ootr
 ```
 
 Make sure you specify a channel that the bot has permission to view. You can add multiple categories to the same channel, if you like.
 
 #### List current announcers
 
-You can view a list of current race announcers using the `!rtlist` command. This will show you all categories being announced in each channel.
+You can view a list of current race announcers using the `/rtlist` slash command. This will show you all categories being announced in each channel.
 
 #### Clear existing announcers
 
-To clear existing race announcers out of a channel use the `!rtclear` command:
+To clear existing race announcers out of a channel use the `/rtclear` command:
 
 ```
-!rtclear #general
+/rtclear channel:general
 ```
 
 This will remove all race announcers previously added to this channel.
